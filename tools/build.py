@@ -111,7 +111,7 @@ APPS = [
         pills=["Card game", "20+ languages"],
         privacy="/pocketpoker/privacy.html",
         support="/pocketpoker/support.html",
-        updated="September 23, 2026",
+        updated="November 14, 2026",
         meta_desc="Texas Hold'Em, Omaha, and 7 Card Stud, online against other players or dealt "
                   "into your iMessage threads. Free to play, no rake, no real money. Coming soon.",
         category="GameApplication", os="iOS 26.0 or later",
@@ -424,7 +424,8 @@ def build_home():
    "throughout."),
   ("Privacy is the architecture of choice",
    "Politica resolves your location on device and never transmits it. Hex Chess only asks "
-   "for an account if you want a ranked online game. Nothing is tracked, sold, or shared."),
+   "for an account if you want a ranked online game. Nothing is sold, and nothing tracks you "
+   "without asking first."),
 ])}
   </div>
 </section>
@@ -856,8 +857,9 @@ def build_poker():
 
       <h2>Privacy</h2>
       <p>Online play and the Chip Bank keep your chips on Owl Orchard&rsquo;s server, under your
-      Game Center sign-in. Ads come from Google AdMob, which the app asks for non-personalized
-      ads only, and nothing in the app tracks you across other apps or websites. Read the
+      Game Center sign-in. Ads come from Google AdMob and play only when you choose to watch one.
+      They are personalized only if you allow it, which the app asks the first time you tap to
+      watch one. Read the
       <a href="{a['privacy']}">full privacy policy</a>.</p>
     </div>
   </div>
@@ -1285,8 +1287,9 @@ POCKET_RIGHTS = f"""
       <p>Privacy laws including the GDPR and the CCPA give you the right to access, correct,
       delete, and port the personal information a company holds about you, and to opt out of
       its sale. For what Owl Orchard&rsquo;s server holds &mdash; your player ID, name, photo, and
-      chip wallet &mdash; email the address below. Owl Orchard does not sell personal information,
-      and the app asks Google not to use yours for personalized advertising.</p>
+      chip wallet &mdash; email the address below. Owl Orchard does not sell personal information.
+      Where a law treats personalized advertising as selling or sharing your information, you can
+      opt out in the app, under Ad Privacy Choices in the Chip Bank.</p>
 
       <h2>Changes to this policy</h2>
       <p>If this policy changes, the updated version is posted on this page with a new date.
@@ -1304,27 +1307,53 @@ def build_pocketpoker_privacy():
     a = BY["poker"]
     inner = """      <p>Pocket Poker is published by Owl Orchard LLC, an Oregon limited liability company.
       This policy explains what the app collects and why. The short version: to play online,
-      the app signs you in with Game Center and keeps your chips on Owl Orchard&rsquo;s server,
-      and its optional ads come from Google AdMob. Nothing is sold, and you are never tracked
-      across other apps or websites.</p>
+      the app keeps your chips on Owl Orchard&rsquo;s server, under a guest account or your Game
+      Center sign-in, and its optional ads come from Google AdMob, personalized only if you allow
+      it. Nothing is sold.</p>
 
       <h2>Online play and your chips</h2>
-      <p>Quick Play and the Chip Bank use your Game Center sign-in. Apple confirms to Owl
-      Orchard&rsquo;s server who you are, and the server keeps:</p>
+      <p>Quick Play, private tables, and the Chip Bank work with or without Game Center.</p>
+      <p><strong>As a guest.</strong> If you are not signed in to Game Center, the app makes a
+      random key the first time you play online and keeps it in your iCloud Keychain, so it
+      follows you to your other devices and survives a reinstall. The server turns that key into
+      a player ID and an assigned nickname. It never learns your name, and a guest account has no
+      photo, email address, or other contact details attached to it.</p>
+      <p><strong>With Game Center.</strong> If you are signed in, Apple confirms to Owl
+      Orchard&rsquo;s server who you are. The first time, your Game Center sign-in is linked to the
+      guest account you were playing as, so you keep your chips. The server keeps:</p>
       <ul>
         <li><strong>Your Game Center player ID and display name.</strong> The ID is one Apple
         creates for Owl Orchard&rsquo;s games, not your Apple Account.</li>
         <li><strong>Your Game Center photo</strong>, if you have one, as a small image.</li>
-        <li><strong>Your chip wallet</strong> &mdash; your balance and each change to it: the tables
-        you bought into and cashed out of, chip packs bought and refunded, chips from ads, and
-        card backs bought with chips.</li>
       </ul>
-      <p>The other players at your table see your display name and photo, your bets, and any
-      cards you show at a showdown. The record of a table you have left is removed after about a
-      month. Your wallet is kept so your chips are there when you come back.</p>
-      <p>Like any website, the server sees your device&rsquo;s IP address when the app connects; it
-      is not stored with your wallet. The server runs on Cloudflare, which hosts it for Owl
-      Orchard.</p>
+      <p>Either way, the server keeps <strong>your chip wallet</strong>: your balance and each
+      change to it (the tables you bought into and cashed out of, chip packs bought and refunded,
+      chips from ads, and card backs bought with chips), and a running total of the chips you
+      have won at Quick Play.</p>
+      <p>The other players at your table see your display name and photo (a guest shows only an
+      initial), your bets, and any cards you show at a showdown. The record of a table you have
+      left is removed after about a month. Your wallet is kept so your chips are there when you
+      come back.</p>
+
+      <h2>Private tables and invite links</h2>
+      <p>When you host a private table, the server gives it a six-character code. Anyone with the
+      code, or the invite link you share
+      (<code>poker.owlorchard.com/t/&hellip;</code>), can join it. The table and its code are
+      cleared about ten minutes after the last player leaves. When an invite link is shared in a
+      message, the device showing it fetches a preview picture from the server; the picture shows
+      only the table code.</p>
+
+      <h2>The Chips Won leaderboard</h2>
+      <p>If you are signed in to Game Center, the app posts your total chips won at Quick Play to
+      the Chips Won leaderboard in Game Center. Other Game Center players can see your score
+      there, as Game Center&rsquo;s own settings allow. Guests are not on the leaderboard.</p>
+
+      <h2>Server logs</h2>
+      <p>Like any website, the server sees your device&rsquo;s IP address when the app connects. It
+      is not stored with your wallet. It is used to limit how fast one address can sign in, and it
+      can appear in the server&rsquo;s logs, which record each request and are kept for 7 days to
+      keep the server running and fix problems. The server runs on Cloudflare, which hosts it for
+      Owl Orchard.</p>
 
       <h2>Purchases</h2>
       <p>Chip packs and card backs are optional in-app purchases, processed entirely by Apple.
@@ -1337,19 +1366,34 @@ def build_pocketpoker_privacy():
       <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p>
 
       <h2>Advertising</h2>
-      <p>The Chip Bank offers optional rewarded ads through Google AdMob. Google&rsquo;s software is
-      part of the app, and it loads an ad in advance so one is ready if you want it. To show ads,
+      <p>On iPhone and iPad, Pocket Poker offers optional rewarded ads for chips through Google
+      AdMob (the Mac version has no ads). An ad plays only when you choose to watch one. Google&rsquo;s
+      software is part of the app, and it loads an ad in advance so one is ready if you want it. To show ads,
       measure them, and prevent fraud, Google collects information such as device identifiers,
       your IP address and approximate location, information about your device and the app, and
       how you interact with ads, under
       <a href="https://policies.google.com/privacy" rel="noopener">Google&rsquo;s privacy policy</a>
       (see also <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how
       Google uses information from apps that use its services</a>).</p>
-      <p>The app asks Google for non-personalized ads only and to restrict how it processes your
-      data. It never asks for permission to track you, so your device&rsquo;s advertising identifier
-      is not available to it. When you finish an ad, Google tells Owl Orchard&rsquo;s server so the
-      chips can be added. That message carries a sealed code Google cannot read, so Google is
-      not told who you are.</p>
+      <p><strong>Personalized ads.</strong> Ads can be personalized, but only if you allow it.
+      Nothing is asked when you open the app. The first time you tap to watch an ad:</p>
+      <ul>
+        <li>In the European Economic Area, the United Kingdom, and Switzerland, Google&rsquo;s consent
+        form asks whether Google and its advertising partners may use your data for personalized
+        ads. If you do not consent, the ads you see are not personalized.</li>
+        <li>Then, unless you just declined that form, iOS asks whether Pocket Poker may track you
+        across other companies&rsquo; apps and websites. If you allow it, your device&rsquo;s advertising
+        identifier is available to Google to personalize and measure ads. If you ask the app not to
+        track, it does not, and you can change your answer at any time in Settings &rsaquo; Privacy
+        &amp; Security &rsaquo; Tracking.</li>
+      </ul>
+      <p>Your answers never change the chips an ad pays or how many ads you can watch. Where the law
+      gives you a choice about personalized advertising &mdash; the EEA, the UK, Switzerland, and the
+      US states with privacy laws &mdash; the Chip Bank shows <strong>Ad Privacy Choices</strong>, where
+      you can change your answer or opt out.</p>
+      <p>When you finish an ad, Google tells Owl Orchard&rsquo;s server so the chips can be added. That
+      message carries a sealed code Google cannot read, so Google is not told who you are in the
+      game.</p>
 
       <h2>Playing in Messages</h2>
       <p>Games in Messages travel as messages inside your own conversation, handled entirely by
@@ -1385,11 +1429,13 @@ def build_pocketpoker_privacy():
       <h2>Removing your data</h2>
       <p>To remove what the app has stored on your device, delete the app. To have Owl
       Orchard&rsquo;s server delete your player ID, name, photo, and chip wallet, email the address
-      below with the Game Center name you play under. Once it is deleted, your chips are gone for
-      good.</p>"""
+      below with the Game Center name you play under. If you play as a guest, your account has no
+      name or contact details attached, so tell us your chip balance and roughly when you last
+      played, and we will find it with you. Once it is deleted, your chips are gone for good.</p>"""
     privacy_page(a,
         "To play online, Pocket Poker keeps your chips on Owl Orchard&rsquo;s server under your Game "
-        "Center sign-in. Its optional ads come from Google AdMob, without tracking. Nothing is sold.",
+        "Center sign-in. Its optional ads come from Google AdMob, personalized only if you allow it. "
+        "Nothing is sold.",
         inner, rights=POCKET_RIGHTS, updated=a["updated"])
 
 
@@ -1564,7 +1610,7 @@ def build_privacy_index():
                          "preset matching."),
         (BY["cardgames"],"Nothing collected. The app contains no networking code at all."),
         (BY["poker"],    "Online play keeps your chips on our server under your Game Center "
-                         "sign-in. Optional ads from Google AdMob, non-personalized."),
+                         "sign-in. Optional ads from Google AdMob, personalized only if you allow it."),
     ])
     body = f"""
 <section class="hero">
@@ -1576,8 +1622,9 @@ def build_privacy_index():
       iMessage contains no networking code whatsoever; the others are specific about the things
       that do leave your device.</p>
       <p>What is true across all five: no third-party analytics, no tracking across apps or
-      websites, and nothing sold. The one advertising framework is Google AdMob, in Pocket
-      Poker, for its optional rewarded ads.</p>
+      websites without your permission, and nothing sold. The one advertising framework is Google
+      AdMob, in Pocket Poker, for its optional rewarded ads, which are personalized only if you
+      allow it.</p>
     </div>
   </div>
 </section>
@@ -1591,7 +1638,7 @@ def build_privacy_index():
 """
     page("privacy.html", "Privacy policies — Owl Orchard",
          "Privacy policies for Hex Chess, Politica, Prism, Card Games for iMessage, and Pocket "
-         "Poker. No third-party analytics, no tracking, nothing sold.",
+         "Poker. No third-party analytics, no tracking without permission, nothing sold.",
          body)
 
 
