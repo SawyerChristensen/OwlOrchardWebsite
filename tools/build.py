@@ -111,7 +111,7 @@ APPS = [
         pills=["Card game", "20+ languages"],
         privacy="/pocketpoker/privacy.html",
         support="/pocketpoker/support.html",
-        updated="November 14, 2026",
+        updated="November 25, 2026",
         meta_desc="Texas Hold'Em, Omaha, and 7 Card Stud, online against other players or dealt "
                   "into your iMessage threads. Free to play, no rake, no real money. Coming soon.",
         category="GameApplication", os="iOS 26.0 or later",
@@ -1286,8 +1286,8 @@ POCKET_RIGHTS = f"""
       <h2>Your rights</h2>
       <p>Privacy laws including the GDPR and the CCPA give you the right to access, correct,
       delete, and port the personal information a company holds about you, and to opt out of
-      its sale. For what Owl Orchard&rsquo;s server holds &mdash; your player ID, name, photo, and
-      chip wallet &mdash; email the address below. Owl Orchard does not sell personal information.
+      its sale. For what Owl Orchard&rsquo;s server holds &mdash; your player ID, name, photo, chip
+      wallet, and friends list &mdash; email the address below. Owl Orchard does not sell personal information.
       Where a law treats personalized advertising as selling or sharing your information, you can
       opt out in the app, under Ad Privacy Choices in the Chip Bank.</p>
 
@@ -1309,7 +1309,8 @@ def build_pocketpoker_privacy():
       This policy explains what the app collects and why. The short version: to play online,
       the app keeps your chips on Owl Orchard&rsquo;s server, under a guest account or your Game
       Center sign-in, and its optional ads come from Google AdMob, personalized only if you allow
-      it. Nothing is sold.</p>
+      it. If you let it see your Game Center friends, it seats you with them and tells you when
+      they play. Nothing is sold.</p>
 
       <h2>Online play and your chips</h2>
       <p>Quick Play, private tables, and the Chip Bank work with or without Game Center.</p>
@@ -1347,6 +1348,36 @@ def build_pocketpoker_privacy():
       <p>If you are signed in to Game Center, the app posts your total chips won at Quick Play to
       the Chips Won leaderboard in Game Center. Other Game Center players can see your score
       there, as Game Center&rsquo;s own settings allow. Guests are not on the leaderboard.</p>
+
+      <h2>Game Center friends</h2>
+      <p>The first time you tap Quick Play, Host, or Join, iOS asks whether Pocket Poker may see
+      your Game Center friends. If you allow it, the app uses your friends list to seat you with
+      friends who are already playing, and to tell you when a friend sits down or wins more chips
+      than you. If you don&rsquo;t allow it, or you play as a guest, your friends list is never sent,
+      and you are seated like anyone else.</p>
+      <ul>
+        <li><strong>At the tables.</strong> When you play online, the app sends your friends&rsquo;
+        Game Center player IDs to the server with your connection. The server compares them with
+        the other players&rsquo; lists, so two people who have each added the other can be dealt in
+        together. Each player is told only about their own friends at the table. This copy of your
+        list is kept only while you are at the tables.</li>
+        <li><strong>For notifications.</strong> The server keeps your friends&rsquo; player IDs, the
+        names your own Game Center shows for them, your time zone, and, if you allow notifications,
+        a notification token for each of up to five of your devices. It also keeps a list of the
+        players who have you in their friends list, and when it last told you about each friend.
+        With these it sends two notifications through Apple&rsquo;s Push Notification service: when a
+        friend sits down at a Quick Play table you could join, and when a friend&rsquo;s chips won
+        pass yours. You hear about a friend, and they about you, only if you have each added the
+        other, and a notification names your friend the way your own Game Center does. The server
+        keeps the newest copy of these for as long as it keeps your account, and drops a device
+        once Apple says it no longer takes notifications.</li>
+      </ul>
+      <p>While you have a seat, the app also tells Game Center which table you are at, so your
+      Game Center friends can see you playing in Apple&rsquo;s Games app and join you from there. Someone
+      who joins a private table that way waits at the door until the host or one of their friends
+      at the table lets them in; while they wait, those players see their name and photo.</p>
+      <p>You can change your answer about your friends list, and about notifications, at any time
+      in the Settings app.</p>
 
       <h2>Server logs</h2>
       <p>Like any website, the server sees your device&rsquo;s IP address when the app connects. It
@@ -1409,7 +1440,8 @@ def build_pocketpoker_privacy():
       policy</a>. Owl Orchard has no access to it. Card backs are shared with Card Games for
       iMessage the same way.</p>
       <p>If you ask to be told when your stack is full, the app schedules that notification on
-      your device. No push server is involved.</p>
+      your device. Notifications about your friends come from Owl Orchard&rsquo;s server instead, as
+      described under Game Center friends above.</p>
 
       <h2>Game Center</h2>
       <p>Achievements and your Game Center profile belong to Apple&rsquo;s Game Center, governed by
@@ -1428,7 +1460,7 @@ def build_pocketpoker_privacy():
 
       <h2>Removing your data</h2>
       <p>To remove what the app has stored on your device, delete the app. To have Owl
-      Orchard&rsquo;s server delete your player ID, name, photo, and chip wallet, email the address
+      Orchard&rsquo;s server delete your player ID, name, photo, chip wallet, and friends list, email the address
       below with the Game Center name you play under. If you play as a guest, your account has no
       name or contact details attached, so tell us your chip balance and roughly when you last
       played, and we will find it with you. Once it is deleted, your chips are gone for good.</p>"""
