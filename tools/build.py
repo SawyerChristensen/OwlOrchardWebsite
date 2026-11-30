@@ -80,8 +80,9 @@ APPS = [
              "library of 7,500+ community presets.",
         pills=["Music", "22 languages"],
         privacy="/privacy-prism.html",
+        updated="November 30, 2026",
         meta_desc="Prism renders classic Milkdrop visuals live from any audio playing on your Mac — "
-                  "2,500+ .milk presets, beat-synced album art, plus a Music plug-in and screen saver. Free.",
+                  "2,500+ .milk presets, beat-synced album art, plus a matching screen saver. Free.",
         category="MobileApplication", os="macOS 26.0 or later",
     ),
     dict(
@@ -654,9 +655,8 @@ def build_prism():
   ("Remembers where you were",
    "It reopens on the preset you left, keeps a session history you can step back through "
    "with the arrow keys, and keeps the previous session&rsquo;s log around too."),
-  ("Three ways to run it",
-   "Prism.app full screen or windowed; a plug-in that appears inside Music&rsquo;s own Visualizer "
-   "menu; and a matching screen saver for when the Mac goes idle."),
+  ("Two ways to run it",
+   "Prism.app full screen or windowed, and a matching screen saver for when the Mac goes idle."),
 ])}
 
     <div class="prose">
@@ -672,17 +672,17 @@ def build_prism():
   ("Price", "Free"),
   ("Category", "Music &middot; Graphics &amp; Design"),
   ("Languages", "22"),
-  ("Ships as", "App, Music.app visualizer plug-in, and a screen saver"),
+  ("Ships as", "App and a screen saver"),
   ("Permissions", "System audio capture; optionally Apple Events, to read now-playing "
                   "metadata from Spotify or Music"),
   ("Source", f'<a href="{GH}/Prism" rel="noopener">github.com/SawyerChristensen/Prism</a>'),
 ])}
 
       <h2>Privacy</h2>
-      <p>Prism keeps no listening history and records nothing it captures. The one thing that
-      leaves your Mac is the current track&rsquo;s title and artist, sent to a free public music-data
-      API so preset matching knows the song&rsquo;s tempo and mood &mdash; with no account, device, or
-      personal identifier attached. Read the
+      <p>Prism keeps no listening history and records nothing it captures. While Spotify
+      or Music is playing, details of the current track &mdash; such as its title, artist, and
+      album &mdash; are sent to ReccoBeats and Apple&rsquo;s iTunes Search so Prism can match a preset
+      and show album art, with no account, device, or personal identifier attached. Read the
       <a href="{a['privacy']}">full privacy policy</a>.</p>
     </div>
   </div>
@@ -1102,9 +1102,15 @@ def build_support():
       <p>Yes. Press <code>L</code> to point Prism at a folder of <code>.milk</code> files, or drag a
       single preset onto the window. It remembers the folder and reopens where you left off.</p>
 
-      <h3>Where are the plug-in and screen saver?</h3>
-      <p>Both ship alongside the app. The plug-in appears in Music&rsquo;s own Visualizer menu; the
-      screen saver appears in System Settings once installed.</p>
+      <h3>Prism isn&rsquo;t reacting to my music. What do I do?</h3>
+      <p>Check that it has permission: open System Settings &gt; Privacy &amp; Security &gt;
+      Screen &amp; System Audio Recording, and turn on Prism under &ldquo;System Audio Recording
+      Only.&rdquo; If it still doesn&rsquo;t react, quit Prism and open it again.</p>
+
+      <h3>How do I install the screen saver?</h3>
+      <p>Open Prism &gt; Settings, choose Screen Saver, and click Install. Then enable it in
+      System Settings &gt; Wallpaper &gt; Screen Saver&hellip; &gt; Other &gt; Prism. The screen
+      saver can&rsquo;t react to system audio.</p>
 
       <h2 id="card-games">Card Games for iMessage</h2>
 
@@ -1592,18 +1598,24 @@ def build_privacy_prism():
       never retained after the frame it drew.</p>
 
       <h2>Now-playing metadata</h2>
-      <p>If you grant the optional Apple Events permission, Prism reads the title and artist of
-      the track currently playing in Spotify or Music, so it can show album art and match a preset
-      to the song. This is read locally from the app that is already playing it.</p>
+      <p>If you grant the optional Apple Events permission, Prism reads details of the track
+      currently playing in Spotify or Music &mdash; its title, artist, and album and, from Spotify,
+      the track&rsquo;s ID and artwork address &mdash; so it can show album art and match a preset to
+      the song. This is read locally from the app that is already playing it. Without that
+      permission, Prism makes none of the requests below.</p>
 
-      <h2>The one network request</h2>
-      <p>To power smart preset matching, the current track&rsquo;s title and artist are sent to the free
-      public ReccoBeats API, which returns the song&rsquo;s tempo, energy, and mood. No account, device
-      identifier, advertising identifier, or personal information is transmitted with that request,
-      and the service is not told who is asking. Results are cached on your Mac so a replayed track
-      makes no further request. If the service is unreachable, Prism simply falls back to picking
-      presets in sequence.</p>
-      <p>Aside from this lookup, Prism makes no network requests of its own.</p>
+      <h2>The network requests Prism makes</h2>
+      <p><strong>Preset matching.</strong> The current track&rsquo;s title is sent to the free public
+      ReccoBeats API, which returns the song&rsquo;s tempo, energy, and mood. For Spotify, the
+      track&rsquo;s Spotify ID is sent first, and the title only if that finds nothing. Results are cached on your Mac so a replayed track usually needs no further
+      request. If the service is unreachable, Prism simply picks a preset without it.</p>
+      <p><strong>Album art and genre.</strong> The current track&rsquo;s artist and album are sent to
+      Apple&rsquo;s iTunes Search API, which returns the genre and, for Music, the cover art, which
+      Prism then downloads from Apple. For Spotify, the cover art is downloaded from the address
+      Spotify provides.</p>
+      <p>No account, device identifier, or advertising identifier is attached to any of these
+      requests. As with any internet connection, the service being contacted can see your IP
+      address. Prism makes no other network requests of its own.</p>
 
       <h2>Information stored on your Mac</h2>
       <p>Prism stores your preferences, your preset library location, per-preset ratings, session
@@ -1614,8 +1626,9 @@ def build_privacy_prism():
       <p>Prism is a music visualizer and collects no information from anyone, children
       included.</p>"""
     privacy_page(a,
-        "Prism records nothing it hears and keeps no listening history. One request leaves your "
-        "Mac &mdash; a song title and artist, with nothing attached that identifies you.", inner)
+        "Prism records nothing it hears and keeps no listening history. To match presets and show "
+        "album art, it looks up the current track, with no account or device identifier attached.",
+        inner, updated=a["updated"])
 
 
 def build_privacy_index():
@@ -1638,8 +1651,8 @@ def build_privacy_index():
                          "name, avatar, and rating are stored."),
         (BY["politica"], "Nothing collected. Location is resolved on device and never "
                          "transmitted."),
-        (BY["prism"],    "Nothing collected, nothing recorded. One anonymous song lookup for "
-                         "preset matching."),
+        (BY["prism"],    "Nothing collected, nothing recorded. The current track is looked up "
+                         "for preset matching and album art."),
         (BY["cardgames"],"Nothing collected. The app contains no networking code at all."),
         (BY["poker"],    "Online play keeps your chips on our server under your Game Center "
                          "sign-in. Optional ads from Google AdMob, personalized only if you allow it."),

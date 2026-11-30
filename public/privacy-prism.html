@@ -42,8 +42,8 @@
     <div class="prose">
       <span class="eyebrow">Privacy policy</span>
       <h1>Prism &mdash; Music Visualizer</h1>
-      <p class="lede">Prism records nothing it hears and keeps no listening history. One request leaves your Mac &mdash; a song title and artist, with nothing attached that identifies you.</p>
-      <p class="small">Last updated August 31, 2026 &middot;
+      <p class="lede">Prism records nothing it hears and keeps no listening history. To match presets and show album art, it looks up the current track, with no account or device identifier attached.</p>
+      <p class="small">Last updated November 30, 2026 &middot;
       <a href="/prism.html">Back to Prism</a> &middot;
       <a href="/privacy.html">All policies</a></p>
     </div>
@@ -67,18 +67,24 @@
       never retained after the frame it drew.</p>
 
       <h2>Now-playing metadata</h2>
-      <p>If you grant the optional Apple Events permission, Prism reads the title and artist of
-      the track currently playing in Spotify or Music, so it can show album art and match a preset
-      to the song. This is read locally from the app that is already playing it.</p>
+      <p>If you grant the optional Apple Events permission, Prism reads details of the track
+      currently playing in Spotify or Music &mdash; its title, artist, and album and, from Spotify,
+      the track&rsquo;s ID and artwork address &mdash; so it can show album art and match a preset to
+      the song. This is read locally from the app that is already playing it. Without that
+      permission, Prism makes none of the requests below.</p>
 
-      <h2>The one network request</h2>
-      <p>To power smart preset matching, the current track&rsquo;s title and artist are sent to the free
-      public ReccoBeats API, which returns the song&rsquo;s tempo, energy, and mood. No account, device
-      identifier, advertising identifier, or personal information is transmitted with that request,
-      and the service is not told who is asking. Results are cached on your Mac so a replayed track
-      makes no further request. If the service is unreachable, Prism simply falls back to picking
-      presets in sequence.</p>
-      <p>Aside from this lookup, Prism makes no network requests of its own.</p>
+      <h2>The network requests Prism makes</h2>
+      <p><strong>Preset matching.</strong> The current track&rsquo;s title is sent to the free public
+      ReccoBeats API, which returns the song&rsquo;s tempo, energy, and mood. For Spotify, the
+      track&rsquo;s Spotify ID is sent first, and the title only if that finds nothing. Results are cached on your Mac so a replayed track usually needs no further
+      request. If the service is unreachable, Prism simply picks a preset without it.</p>
+      <p><strong>Album art and genre.</strong> The current track&rsquo;s artist and album are sent to
+      Apple&rsquo;s iTunes Search API, which returns the genre and, for Music, the cover art, which
+      Prism then downloads from Apple. For Spotify, the cover art is downloaded from the address
+      Spotify provides.</p>
+      <p>No account, device identifier, or advertising identifier is attached to any of these
+      requests. As with any internet connection, the service being contacted can see your IP
+      address. Prism makes no other network requests of its own.</p>
 
       <h2>Information stored on your Mac</h2>
       <p>Prism stores your preferences, your preset library location, per-preset ratings, session
