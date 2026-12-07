@@ -132,8 +132,9 @@ def status_pill(app):
 
 # ---------------------------------------------------------------- page chrome
 
-def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, extra=""):
-    """`canonical` None: a page served at many addresses, each its own (an invite), names none."""
+def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, extra="", card="summary"):
+    """`canonical` None: a page served at many addresses, each its own (an invite), names none.
+    `card` is how a link preview lays the page out: "summary_large_image" for one with a wide picture."""
     ld = ""
     if jsonld:
         ld = ('\n<script type="application/ld+json">'
@@ -155,7 +156,7 @@ def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, 
 <meta property="og:site_name" content="Owl Orchard">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-{f'<meta property="og:url" content="{SITE}{canonical}">' + chr(10) if canonical else ""}<meta name="twitter:card" content="summary">{ld}{extra}
+{f'<meta property="og:url" content="{SITE}{canonical}">' + chr(10) if canonical else ""}<meta name="twitter:card" content="{card}">{ld}{extra}
 <script>document.documentElement.className += " js";</script>
 </head>
 <body{f' class="{theme}"' if theme else ''}>
@@ -265,9 +266,9 @@ REVEAL_JS = """
 
 
 def page(path, title, desc, body, current="", theme="", icon="/assets/owl.svg", jsonld=None, extra_head="",
-         has_address=True):
+         has_address=True, card="summary"):
     canonical = None if not has_address else "/" + path if path != "index.html" else "/"
-    html = (head(title, desc, canonical, theme, icon, jsonld, extra_head)
+    html = (head(title, desc, canonical, theme, icon, jsonld, extra_head, card)
             + header(current)
             + '\n<main id="main">\n' + body + "\n</main>\n"
             + footer() + REVEAL_JS + "\n</body>\n</html>\n")
@@ -336,9 +337,9 @@ def pano(key, alt):
 <p class="pano-hint"><span>Scroll sideways for the rest &rarr;</span></p>"""
 
 
-def features(items):
+def features(items, reveal=True):
     lis = "".join(f"\n    <li>\n      <h3>{t}</h3>\n      <p>{d}</p>\n    </li>" for t, d in items)
-    return f'\n  <ul class="features reveal">{lis}\n  </ul>'
+    return f'\n  <ul class="features{" reveal" if reveal else ""}">{lis}\n  </ul>'
 
 
 def deftable(rows):
@@ -527,47 +528,258 @@ def build_hexchess():
 # Associated Domains entitlement, and APPLE_APP_SITE_ASSOCIATION below. Everywhere else _redirects serves
 # this one page for every code, and a script reads the code out of the address to show it for typing in.
 # Without the script the page still reads; the code is in the message the link came in, too.
+# Nearly everyone arrives from Messages on an iPhone, so on a 375-point screen the code and the App Store
+# badge both sit above the fold; a short pitch for the app follows below it.
 HEXCHESS_INVITE_PATH = "/hexchess/join/"
+
+# Apple's own App Store badges, served from its marketing toolbox as the toolbox's embed code loads them:
+# never copied here or redrawn. Black on a light page, white on a dark one; 40 units tall, shown 56 px tall.
+APPLE_BADGES = "https://toolbox.marketingtools.apple.com/api/v2/badges/"
+STORE_BADGES = {
+    # kind: (badge, its alt text, width at 56 px tall, query on the listing's address,
+    #        the words before it in the row under the code, and that row's name for a screen reader)
+    "ios": ("download-on-the-app-store", "Download on the App Store", 168, "",           # 119.66 x 40
+            "Tap here to", "Download Hex Chess on the App Store"),
+    "mac": ("download-on-the-mac-app-store", "Download on the Mac App Store", 219, "?platform=mac",  # 156.10 x 40
+            "Click here to", "Download Hex Chess on the Mac App Store"),
+}
+
+
+def store_badge_picture(kind):
+    badge, alt, width = STORE_BADGES[kind][:3]
+    return (f'<picture><source srcset="{APPLE_BADGES}{badge}/white/en-us" media="(prefers-color-scheme: dark)">'
+            f'<img src="{APPLE_BADGES}{badge}/black/en-us" alt="{alt}" width="{width}" height="56" '
+            f'loading="lazy"></picture>')
+
+
+def store_badges(store):
+    """Both badges, linked to the App Store listing; the page's CSS shows the one for this device."""
+    return "".join(f'<a class="store-badge badge-{kind}" href="{store}{query}">{store_badge_picture(kind)}</a>'
+                   for kind, (_, _, _, query, _, _) in STORE_BADGES.items())
+
+
+def store_rows(store):
+    """Both badges again, each in a row that is one link: "Tap here to" (or "Click here to" on a desktop)
+    and the badge. The CSS shows the one for this device, as for store_badges."""
+    return "".join(f'<a class="store-row badge-{kind}" href="{store}{query}" aria-label="{name}">'
+                   f'<span class="store-row-words" aria-hidden="true">{words}</span>{store_badge_picture(kind)}</a>'
+                   for kind, (_, _, _, query, words, name) in STORE_BADGES.items())
+
+# The invite page's own styles, and the script that picks its badge, in its <head>: style.css and every
+# other page stay as they are, and the badge is chosen before the page is drawn.
+INVITE_HEAD = """
+<style>
+.invite.hero { padding: clamp(28px, 6vw, 72px) 0 clamp(36px, 6vw, 60px); }
+.invite-app { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.invite-app img { width: clamp(56px, 8vw, 72px); height: clamp(56px, 8vw, 72px); flex: none; }
+.invite-app .eyebrow { margin: 0 0 2px; }
+.invite-app-sub { display: block; font-size: 0.92rem; color: var(--muted); }
+.invite h1 { margin-bottom: 0.32em; }
+.invite .lede { margin-bottom: 0; }
+.invite-box { max-width: 440px; margin-top: 24px; }
+.invite-code, .store-row {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.invite-code {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 12px; padding: 12px 14px 12px 18px;
+}
+.invite-code[hidden] { display: none; }
+.invite-code-label {
+  display: block; font-size: 0.72rem; font-weight: 640; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--muted);
+}
+.invite-code-value {
+  display: block; font: 600 clamp(28px, 8.5vw, 40px)/1.15 var(--mono); letter-spacing: 0.16em;
+  color: var(--accent); -webkit-user-select: all; user-select: all;
+}
+.invite-copy { flex: none; padding: 11px 14px; font-size: 0.9rem; }
+.invite-copy svg { width: 1.2em; height: 1.2em; flex: none; }
+.invite-copy .when-copied, .invite-copy.is-copied .when-idle { display: none; }
+.invite-copy.is-copied .when-copied { display: block; }
+.invite-help { margin-top: 16px; font-size: 0.95rem; color: var(--muted); text-wrap: pretty; }
+.invite-help strong { color: var(--text-2); }
+/* Apple's badge as it comes: no resizing beyond its proportions, no recolouring, no hover effect, and
+   clear space of at least a quarter of its height (14 px) on every side. */
+.store-badge { display: inline-block; flex: none; line-height: 0; border-radius: 9px; }
+.store-badge picture, .store-row picture { display: block; flex: none; line-height: 0; }
+.store-badge img, .store-row img { width: auto; height: 56px; }
+/* Under the code, the badge sits in a row like the code's own card, with words before it. Where the two
+   do not fit side by side (a phone narrower than about 360 px), the words go above the badge. */
+.store-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 14px 14px 18px; color: var(--text); text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.store-row:hover { color: var(--text); }
+.store-row:focus-visible { border-radius: 14px; }
+@media (hover: hover) { .store-row:hover { border-color: var(--border-strong); } }
+.store-row-words {
+  font-family: var(--font-head); font-weight: 500; font-size: 1.125rem; line-height: 1.2;
+  letter-spacing: -0.01em; white-space: nowrap;
+}
+.badge-mac, .wants-mac-store .badge-ios { display: none; }
+.wants-mac-store .store-badge.badge-mac { display: inline-block; }
+.wants-mac-store .store-row.badge-mac { display: flex; }
+.invite-page .hero-actions { gap: 16px; align-items: center; }
+.invite-page .hero-actions .btn { flex: 0 0 auto; min-height: 56px; }
+/* A narrow phone (a small one, or one with Display Zoom) keeps the code and the badge on its first screen. */
+@media (max-width: 360px) {
+  .invite-app { gap: 12px; margin-bottom: 16px; }
+  .invite-app img { width: 48px; height: 48px; }
+  .invite h1 { font-size: 1.75rem; }
+  .invite-box { margin-top: 18px; }
+}
+</style>
+<script>
+// Which badge to show: the Mac App Store's on a desktop; the App Store's on a phone or a tablet, and
+// without JavaScript. iPadOS Safari presents itself as a Mac, but only the iPad has a touch screen.
+function hexChessStore(ua, touchPoints) {
+  var handheld = /iPhone|iPad|iPod|Android|Mobi/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+  return handheld ? "ios" : "mac";
+}
+if (hexChessStore(navigator.userAgent, navigator.maxTouchPoints || 0) === "mac") {
+  document.documentElement.className += " wants-mac-store";
+}
+</script>"""
+
+ICON_COPY = ('<svg class="when-idle" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
+             'stroke="currentColor" stroke-width="2" stroke-linejoin="round">'
+             '<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/>'
+             '<path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>')
+ICON_CHECK = ('<svg class="when-copied" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
+              'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+              '<path d="M5 12.5 10 17.5 19 7"/></svg>')
+
+# Shows the code from the address, and copies it: the Clipboard API where there is one, else a selected
+# textarea; if neither copies, the code is left selected for the person to copy themselves.
+INVITE_JS = """
+<script>
+(function () {
+  var found = /^[/]hexchess[/]join[/]([A-Za-z]{6})[/]?$/.exec(location.pathname);
+  if (!found) return;
+  var code = found[1].toUpperCase();
+  var value = document.getElementById("invite-code-value");
+  value.textContent = code;
+  document.getElementById("invite-code").hidden = false;
+
+  var copy = document.getElementById("invite-copy");
+  var label = document.getElementById("invite-copy-label");
+  var timer;
+  function copied() {
+    copy.classList.add("is-copied");
+    label.textContent = "Copied!";
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      copy.classList.remove("is-copied");
+      label.textContent = "Copy";
+    }, 2000);
+  }
+  function selectCode() {
+    var range = document.createRange();
+    range.selectNodeContents(value);
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+  function copyBySelecting() {
+    var area = document.createElement("textarea");
+    area.value = code;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, code.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(area);
+    return ok;
+  }
+  copy.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(copied, function () {
+        if (copyBySelecting()) copied(); else selectCode();
+      });
+    } else if (copyBySelecting()) {
+      copied();
+    } else {
+      selectCode();
+    }
+  });
+})();
+</script>
+"""
 
 
 def build_hexchess_invite():
     a = BY["hexchess"]
     app_id = a["store"].rsplit("/id", 1)[1]
+    # The link preview: one picture for every code, drawn by scripts/invite-card.swift in the app's
+    # repository.
     extra = f"""
-<meta property="og:image" content="{SITE}{a['icon']}">
+<meta property="og:image" content="{SITE}/assets/hexchess-invite-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hex Chess: Join Game. Your move!">
 <meta name="robots" content="noindex">
-<meta name="apple-itunes-app" content="app-id={app_id}">"""
+<meta name="apple-itunes-app" content="app-id={app_id}">{INVITE_HEAD}"""
     body = f"""
-<section class="hero {a['theme']}">
+<section class="hero invite {a['theme']}">
   <div class="wrap">
     <div class="prose">
-      <img src="{a['icon']}" width="96" height="96" alt="">
-      <span class="eyebrow">{a['name']}</span>
-      <h1>You&rsquo;re invited to a game.</h1>
-      <p class="lede">A friend has made a game of Hex Chess and is waiting for you to join it.</p>
-      <p id="invite-code" hidden style="font:600 clamp(36px,10vw,52px)/1.1 ui-monospace,Menlo,monospace;
-         letter-spacing:.2em;padding-left:.2em;color:var(--accent);margin:.5em 0"></p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{a['store']}">Get Hex Chess</a>
+      <div class="invite-app">
+        <img src="{a['icon']}" width="72" height="72" alt="">
+        <div>
+          <span class="eyebrow">{a['name']}</span>
+          <span class="invite-app-sub">Free on the App Store</span>
+        </div>
       </div>
-      <p>Once Hex Chess is installed, tap the invite again. Or open the app, press Online, then
-      Join, and enter the code from the invite.</p>
+      <h1>You&rsquo;re invited to a game!</h1>
+      <p class="lede">A friend has made a game of Hex Chess, and they&rsquo;re waiting for you to join!</p>
+      <div class="invite-box">
+        <div class="invite-code" id="invite-code" hidden>
+          <div>
+            <span class="invite-code-label">Game code</span>
+            <span class="invite-code-value" id="invite-code-value"></span>
+          </div>
+          <button type="button" class="btn btn-ghost invite-copy" id="invite-copy">{ICON_COPY}{ICON_CHECK}<span id="invite-copy-label" aria-live="polite">Copy</span></button>
+        </div>
+        {store_rows(a['store'])}
+        <p class="invite-help">Once Hex Chess is installed, tap the invite again. Or open the app, press
+        <strong>Online</strong>, then <strong>Join</strong>, and enter the code from the invite.</p>
+      </div>
     </div>
   </div>
 </section>
-<script>
-(function () {{
-  var found = /^[/]hexchess[/]join[/]([A-Za-z]{{6}})[/]?$/.exec(location.pathname);
-  if (!found) return;
-  var code = document.getElementById("invite-code");
-  code.textContent = found[1].toUpperCase();
-  code.hidden = false;
-}})();
-</script>
-"""
+
+<section class="section-sm {a['theme']}">
+  <div class="wrap">
+    <div class="prose">
+      <h2>New to Hex Chess?</h2>
+    </div>
+{features([
+  ("Chess on 91 hexagons",
+   "Gli&#324;ski&rsquo;s hexagonal chess, from 1936, keeps every piece you already know and puts "
+   "them on a board of 91 hexagons, where a bishop has three colours to work with."),
+  ("Easy to pick up",
+   "As easy to learn as ordinary chess, and on ninety-one hexes nobody has years of memorized "
+   "openings to fall back on, so a beginner and a grandmaster start nearly level!"),
+  ("Friends, the computer, or one table",
+   "Play friends online from a game code, with a rating and a global leaderboard. Or practise "
+   "against the CPU, or pass one device back and forth across a table."),
+], reveal=False)}
+    <div class="hero-actions">
+      {store_badges(a['store'])}
+      <a class="btn btn-ghost" href="/{a['slug']}">More about Hex Chess</a>
+    </div>
+  </div>
+</section>
+{INVITE_JS}"""
     page("hexchess/invite.html", "Join my game of Hex Chess!",
          "A game of Hex Chess is waiting for you. Tap to join it in the app.", body,
-         theme=a["theme"], icon=a["icon"], extra_head=extra, has_address=False)
+         theme=a["theme"] + " invite-page", icon=a["icon"], extra_head=extra, has_address=False,
+         card="summary_large_image")
 
 
 def build_politica():

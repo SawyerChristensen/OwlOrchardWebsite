@@ -34,6 +34,8 @@ public/
   assets/
     owl.svg, owl-192.png                Site mark / favicon / apple-touch-icon
     *-icon.png                          App icons, 512px, from each project's asset catalog
+    hexchess-invite-card.jpg            A Hex Chess invite's link preview, 1200 × 630, drawn by
+                                        scripts/invite-card.swift in the app's repository
     pano/*.jpg                          Full App Store panorama banner per app
 ```
 
