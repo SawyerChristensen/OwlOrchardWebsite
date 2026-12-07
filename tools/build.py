@@ -5,8 +5,8 @@ Emits plain static HTML into public/. The deployed site has no build step; this 
 only so the shared header, footer, and page chrome stay identical across every page.
 Run it from anywhere:  python3 tools/build.py
 
-It rewrites every .html file in public/ plus robots.txt, sitemap.xml, app-ads.txt, _redirects, and
-assets/owl.svg.
+It rewrites every .html file in public/ plus robots.txt, sitemap.xml, app-ads.txt, _redirects,
+_headers, .well-known/apple-app-site-association, and assets/owl.svg.
 It never touches public/style.css or the images in public/assets/."""
 
 import json, os, pathlib
@@ -132,7 +132,8 @@ def status_pill(app):
 
 # ---------------------------------------------------------------- page chrome
 
-def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None):
+def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, extra=""):
+    """`canonical` None: a page served at many addresses, each its own (an invite), names none."""
     ld = ""
     if jsonld:
         ld = ('\n<script type="application/ld+json">'
@@ -144,8 +145,7 @@ def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{SITE}{canonical}">
-<link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+{f'<link rel="canonical" href="{SITE}{canonical}">' + chr(10) if canonical else ""}<link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="{icon}" type="{'image/svg+xml' if icon.endswith('.svg') else 'image/png'}">
 <link rel="apple-touch-icon" href="/assets/owl-192.png">
@@ -155,8 +155,7 @@ def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None):
 <meta property="og:site_name" content="Owl Orchard">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:url" content="{SITE}{canonical}">
-<meta name="twitter:card" content="summary">{ld}
+{f'<meta property="og:url" content="{SITE}{canonical}">' + chr(10) if canonical else ""}<meta name="twitter:card" content="summary">{ld}{extra}
 <script>document.documentElement.className += " js";</script>
 </head>
 <body{f' class="{theme}"' if theme else ''}>
@@ -265,8 +264,10 @@ REVEAL_JS = """
 """
 
 
-def page(path, title, desc, body, current="", theme="", icon="/assets/owl.svg", jsonld=None):
-    html = (head(title, desc, "/" + path if path != "index.html" else "/", theme, icon, jsonld)
+def page(path, title, desc, body, current="", theme="", icon="/assets/owl.svg", jsonld=None, extra_head="",
+         has_address=True):
+    canonical = None if not has_address else "/" + path if path != "index.html" else "/"
+    html = (head(title, desc, canonical, theme, icon, jsonld, extra_head)
             + header(current)
             + '\n<main id="main">\n' + body + "\n</main>\n"
             + footer() + REVEAL_JS + "\n</body>\n</html>\n")
@@ -518,6 +519,55 @@ def build_hexchess():
 """
     page(a["slug"], f"Hex Chess — Owl Orchard", a["meta_desc"], body,
          theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a))
+
+
+# A Hex Chess game's invite link, https://owlorchard.com/hexchess/join/ABCDEF: what the app's Share Code
+# sends (`GameLink` in the Chexx repository), as Pocket Poker's invites go out on pocketpoker.app/t/ABC234.
+# Where Hex Chess is installed, iOS hands the link straight to the app, which joins the game: the app's
+# Associated Domains entitlement, and APPLE_APP_SITE_ASSOCIATION below. Everywhere else _redirects serves
+# this one page for every code, and a script reads the code out of the address to show it for typing in.
+# Without the script the page still reads; the code is in the message the link came in, too.
+HEXCHESS_INVITE_PATH = "/hexchess/join/"
+
+
+def build_hexchess_invite():
+    a = BY["hexchess"]
+    app_id = a["store"].rsplit("/id", 1)[1]
+    extra = f"""
+<meta property="og:image" content="{SITE}{a['icon']}">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id={app_id}">"""
+    body = f"""
+<section class="hero {a['theme']}">
+  <div class="wrap">
+    <div class="prose">
+      <img src="{a['icon']}" width="96" height="96" alt="">
+      <span class="eyebrow">{a['name']}</span>
+      <h1>You&rsquo;re invited to a game.</h1>
+      <p class="lede">A friend has made a game of Hex Chess and is waiting for you to join it.</p>
+      <p id="invite-code" hidden style="font:600 clamp(36px,10vw,52px)/1.1 ui-monospace,Menlo,monospace;
+         letter-spacing:.2em;padding-left:.2em;color:var(--accent);margin:.5em 0"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{a['store']}">Get Hex Chess</a>
+      </div>
+      <p>Once Hex Chess is installed, tap the invite again. Or open the app, press Online, then
+      Join, and enter the code from the invite.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function () {{
+  var found = /^[/]hexchess[/]join[/]([A-Za-z]{{6}})[/]?$/.exec(location.pathname);
+  if (!found) return;
+  var code = document.getElementById("invite-code");
+  code.textContent = found[1].toUpperCase();
+  code.hidden = false;
+}})();
+</script>
+"""
+    page("hexchess/invite.html", "Join my game of Hex Chess!",
+         "A game of Hex Chess is waiting for you. Tap to join it in the app.", body,
+         theme=a["theme"], icon=a["icon"], extra_head=extra, has_address=False)
 
 
 def build_politica():
@@ -1757,11 +1807,31 @@ APP_ADS = """google.com, pub-8402492093831742, DIRECT, f08c47fec0942fa0
 
 # Old addresses, still linked from outside, sent on to the pages that replaced them. Pocket Poker's pages
 # moved to /pocketpoker, /pocketpoker/support and /pocketpoker/privacy, the addresses on its App Store
-# listing.
-REDIRECTS = """/poker-for-imessage.html /pocketpoker 301
+# listing. Then Hex Chess: /hexchess, the address its invites are under, is its page; and every invite,
+# whatever its code, is served the one invite page (a 200 rewrite: the address stays the invite's).
+REDIRECTS = f"""/poker-for-imessage.html /pocketpoker 301
 /poker-for-imessage /pocketpoker 301
 /privacy-poker.html /pocketpoker/privacy 301
 /privacy-poker /pocketpoker/privacy 301
+/hexchess /hex-chess 301
+{HEXCHESS_INVITE_PATH}* /hexchess/invite 200
+"""
+
+# Which app opens which of this site's links, for Apple: fetched by Apple's servers for each device the
+# app is installed on. Hex Chess (team 4X76DT8A23, bundle id SawyerChristensen.Chexx, the same on iPhone,
+# iPad and Mac) opens its invites. Another app's links go in as another entry of `details`.
+APPLE_APP_SITE_ASSOCIATION = json.dumps({
+    "applinks": {
+        "details": [{
+            "appIDs": ["4X76DT8A23.SawyerChristensen.Chexx"],
+            "components": [{"/": HEXCHESS_INVITE_PATH + "*", "comment": "A Hex Chess game's invite"}],
+        }],
+    },
+}, indent=2) + "\n"
+
+# The association file has no extension, so it is named JSON here, as Apple asks.
+HEADERS = """/.well-known/apple-app-site-association
+  Content-Type: application/json
 """
 
 
@@ -1770,6 +1840,9 @@ def build_extras():
     (OUT / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     (OUT / "app-ads.txt").write_text(APP_ADS, encoding="utf-8")
     (OUT / "_redirects").write_text(REDIRECTS, encoding="utf-8")
+    (OUT / "_headers").write_text(HEADERS, encoding="utf-8")
+    (OUT / ".well-known").mkdir(exist_ok=True)
+    (OUT / ".well-known" / "apple-app-site-association").write_text(APPLE_APP_SITE_ASSOCIATION, encoding="utf-8")
 
     urls = ["/", "/about.html", "/support.html", "/privacy.html"]
     urls += ["/" + a["slug"] for a in APPS]
@@ -1784,7 +1857,8 @@ def build_extras():
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + entries + "\n</urlset>\n", encoding="utf-8")
-    print(f"  owl.svg, robots.txt, app-ads.txt, _redirects, sitemap.xml ({len(urls)} urls)")
+    print(f"  owl.svg, robots.txt, app-ads.txt, _redirects, _headers, apple-app-site-association, "
+          f"sitemap.xml ({len(urls)} urls)")
 
 
 # ================================================================== main
@@ -1793,6 +1867,7 @@ if __name__ == "__main__":
     print("Building owlorchard.com ->", OUT)
     build_home()
     build_hexchess()
+    build_hexchess_invite()
     build_politica()
     build_prism()
     build_cardgames()

@@ -9,7 +9,8 @@ wrangler.jsonc                          Cloudflare Workers static-assets config
 tools/build.py                          Page generator (see "Editing" below)
 public/
   index.html                            Home — studio intro + all five apps
-  hex-chess.html                        Hex Chess
+  hex-chess.html                        Hex Chess (owlorchard.com/hexchess redirects here)
+  hexchess/invite.html                  A Hex Chess game's invite, served for every /hexchess/join/<code>
   politica.html                         Politica: Congress Tracker
   prism.html                            Prism — Music Visualizer
   card-games-for-imessage.html          Card Games for iMessage
@@ -26,7 +27,10 @@ public/
   404.html                              Not found
   style.css                             Shared styles (light + dark, per-app accents)
   robots.txt, sitemap.xml, app-ads.txt   app-ads.txt: Google AdMob, for Poker's ads
-  _redirects                            Old addresses (Poker's → /pocketpoker, its privacy → /pocketpoker/privacy)
+  _redirects                            Old addresses (Poker's → /pocketpoker, its privacy → /pocketpoker/privacy),
+                                        and /hexchess/join/* → the invite page, the address kept (a 200 rewrite)
+  _headers                              The association file's Content-Type (application/json)
+  .well-known/apple-app-site-association  Which app opens which links here: Hex Chess, /hexchess/join/*
   assets/
     owl.svg, owl-192.png                Site mark / favicon / apple-touch-icon
     *-icon.png                          App icons, 512px, from each project's asset catalog
@@ -65,6 +69,18 @@ Connected to this repo. Pushing to `main` deploys automatically.
 - Deploy command: `npx wrangler deploy`
 
 `wrangler.jsonc` serves `./public` with no server code and falls back to `public/404.html`.
+
+## App links
+
+Hex Chess's Share Code sends `https://owlorchard.com/hexchess/join/ABCDEF` (`GameLink` in the Chexx
+repository), as Pocket Poker's invites go out on pocketpoker.app from its own server. Where Hex Chess
+is installed, iOS hands the link straight to the app, which joins the game: the app's Associated
+Domains entitlement (`applinks:owlorchard.com`) and `.well-known/apple-app-site-association` here,
+which Apple's servers fetch (a change to it can take a day or two to reach phones). Everywhere else
+the link lands on `hexchess/invite.html`, which reads the code out of the address by script and
+offers the App Store. Another app's links go in as another entry in the association file
+(`APPLE_APP_SITE_ASSOCIATION` in `tools/build.py`); an Android app's go in
+`.well-known/assetlinks.json`.
 
 ## Design notes
 

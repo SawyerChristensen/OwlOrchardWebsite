@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4X76DT8A23.SawyerChristensen.Chexx"
+        ],
+        "components": [
+          {
+            "/": "/hexchess/join/*",
+            "comment": "A Hex Chess game's invite"
+          }
+        ]
+      }
+    ]
+  }
+}
