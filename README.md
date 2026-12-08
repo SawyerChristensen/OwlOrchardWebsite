@@ -104,7 +104,8 @@ offers the App Store. Another app's links go in as another entry in the associat
   (200, 575), which puts the artwork's bounding box at the origin. The inline copy uses
   `currentColor` so it follows the theme. The geometry lives only in the `OWL` and `OWL_FILE`
   constants in `tools/build.py`; `assets/owl-192.png` is the apple-touch-icon, rendered from
-  `assets/owl.svg` at 192px (see "Regenerating icons").
+  `assets/owl.svg` at 192px (see "Regenerating icons"). Hex Chess's pages name the app's flat
+  icon for both instead (`assets/hexchess-flat-192.png`).
 - **Progressive enhancement.** The only JavaScript is a scroll-reveal animation and the pano
   hint. Both no-op without JS, and both respect `prefers-reduced-motion`.
 
@@ -116,6 +117,20 @@ offers the App Store. Another app's links go in as another entry in the associat
 python3 -c "import cairosvg; cairosvg.svg2png(url='public/assets/owl.svg', \
   write_to='public/assets/owl-192.png', output_width=192, output_height=192)"
 ```
+
+`assets/hexchess-flat-192.png` is Hex Chess's favicon and apple-touch-icon: the app's icon, flat
+and square to its corners (a phone rounds them itself), in place of the owl on Hex Chess's pages,
+so that an invite's link in Messages has the app's icon beside it. It is
+`~/HexChessCollection/flatIcon512.png` made smaller:
+
+```
+sips -s format png -z 192 192 ~/HexChessCollection/flatIcon512.png \
+  --out public/assets/hexchess-flat-192.png
+```
+
+Another app gets the same by a `favicon` in its `APPS` entry (`FAVICON` in `tools/build.py`). The
+page a finished Hex Chess game's link opens is not this site's: the Worker `hexchess-share`, in
+the Chexx repository, answers `/hexchess/game*` in front of it and serves the same icon itself.
 
 Liquid Glass icons cannot be rendered from a `.icon` bundle by hand — `actool` does it. The
 macOS target is the one that emits transparent rounded corners:

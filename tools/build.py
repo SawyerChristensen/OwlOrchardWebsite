@@ -44,6 +44,7 @@ APPS = [
         name="Hex Chess", short="Hex Chess",
         tagline="Chess, one ring wider.",
         icon="/assets/hexchess-icon.png",
+        favicon="/assets/hexchess-flat-192.png",
         sub="iPhone &amp; iPad", status="live",
         store="https://apps.apple.com/us/app/hex-chess/id6743667749",
         desc="Gli&#324;ski&rsquo;s 1936 hexagonal chess, with a CPU opponent, pass-and-play mode, "
@@ -121,6 +122,13 @@ APPS = [
 
 BY = {a["key"]: a for a in APPS}
 
+# A page's icon in a browser's tab and beside its link in a message. An app with a flat icon of
+# its own (`favicon`: the app's icon, square to its corners, with no glass) has that on its pages,
+# in place of the icon they are given and of the studio's owl. `head()` names it twice, since
+# Messages and the share sheet take the apple-touch-icon before the icon: with the owl there, a
+# Hex Chess invite's link had the owl for its icon.
+FAVICON = {a["icon"]: a["favicon"] for a in APPS if "favicon" in a}
+
 NAV = [("/#apps", "Apps"), ("/about.html", "About"), ("/support.html", "Support")]
 
 
@@ -139,6 +147,8 @@ def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, 
     if jsonld:
         ld = ('\n<script type="application/ld+json">'
               + json.dumps(jsonld, separators=(",", ":")) + "</script>")
+    touch_icon = FAVICON.get(icon, "/assets/owl-192.png")
+    icon = FAVICON.get(icon, icon)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -149,7 +159,7 @@ def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, 
 {f'<link rel="canonical" href="{SITE}{canonical}">' + chr(10) if canonical else ""}<link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="{icon}" type="{'image/svg+xml' if icon.endswith('.svg') else 'image/png'}">
-<link rel="apple-touch-icon" href="/assets/owl-192.png">
+<link rel="apple-touch-icon" href="{touch_icon}">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12140f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
