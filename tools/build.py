@@ -1790,6 +1790,15 @@ def build_privacy_hexchess():
       A local copy of your profile is cached on your device so the app still works without a
       connection.</p>
 
+      <h2>Sharing a finished game</h2>
+      <p>When a game ends you can share it as a link. The link itself holds the whole game: its
+      moves, how it ended, the names shown for both players, and, where a player has one, their
+      player ID on the Hex Chess server, so the app can show their current name and picture.
+      Nothing is uploaded when you share. When the link is opened, or a messaging app draws its
+      preview, owlorchard.com reads it to draw the final board and the page, and keeps nothing:
+      no copy of the game and no log of the link. Anyone the link reaches can read what it
+      holds.</p>
+
       <h2>What is never collected</h2>
       <p>Hex Chess contains no advertising frameworks and no third-party analytics or attribution
       SDKs. It does not collect your location, your contacts, or advertising identifiers, and it
@@ -1804,7 +1813,8 @@ def build_privacy_hexchess():
       </ul>"""
     privacy_page(a,
         "Play offline and nothing is collected. Sign in for online play and a display name, "
-        "avatar, and rating are stored so opponents can see who they are playing.", inner)
+        "avatar, and rating are stored so opponents can see who they are playing.", inner,
+        updated="December 10, 2026")
 
 
 def build_privacy_politica():
@@ -2041,12 +2051,18 @@ REDIRECTS = f"""/poker-for-imessage.html /pocketpoker 301
 
 # Which app opens which of this site's links, for Apple: fetched by Apple's servers for each device the
 # app is installed on. Hex Chess (team 4X76DT8A23, bundle id SawyerChristensen.Chexx, the same on iPhone,
-# iPad and Mac) opens its invites. Another app's links go in as another entry of `details`.
+# iPad and Mac) opens its invites, and a finished game's link (`SharedGame` in the Chexx repository),
+# /hexchess/game?g=…&m=…, whatever its query: a Worker of the Chexx repository's, `hexchess-share`, answers
+# that address in front of this site for everyone else, with the game's board. Another app's links go in
+# as another entry of `details`.
 APPLE_APP_SITE_ASSOCIATION = json.dumps({
     "applinks": {
         "details": [{
             "appIDs": ["4X76DT8A23.SawyerChristensen.Chexx"],
-            "components": [{"/": HEXCHESS_INVITE_PATH + "*", "comment": "A Hex Chess game's invite"}],
+            "components": [
+                {"/": HEXCHESS_INVITE_PATH + "*", "comment": "A Hex Chess game's invite"},
+                {"/": "/hexchess/game", "comment": "A finished Hex Chess game, to step through"},
+            ],
         }],
     },
 }, indent=2) + "\n"

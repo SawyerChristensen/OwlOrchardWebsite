@@ -31,6 +31,7 @@ public/
                                         and /hexchess/join/* → the invite page, the address kept (a 200 rewrite)
   _headers                              The association file's Content-Type (application/json)
   .well-known/apple-app-site-association  Which app opens which links here: Hex Chess, /hexchess/join/*
+                                        and /hexchess/game
   assets/
     owl.svg, owl-192.png                Site mark / favicon / apple-touch-icon
     *-icon.png                          App icons, 512px, from each project's asset catalog
@@ -83,6 +84,13 @@ the link lands on `hexchess/invite.html`, which reads the code out of the addres
 offers the App Store. Another app's links go in as another entry in the association file
 (`APPLE_APP_SITE_ASSOCIATION` in `tools/build.py`); an Android app's go in
 `.well-known/assetlinks.json`.
+
+A finished game's Share sends `https://owlorchard.com/hexchess/game?g=glinski&m=…` (`SharedGame` in
+the Chexx repository): the whole game is in the link. The association file hands it to the app too,
+which shows the game to step through. This site has no page for it: a Worker of the Chexx
+repository's, `hexchess-share` (its route is `owlorchard.com/hexchess/game*`), stands in front of the
+site for those addresses and answers a page whose link preview is the game's board, drawn from the
+link. Anything else under that address it hands on to this site.
 
 ## Design notes
 

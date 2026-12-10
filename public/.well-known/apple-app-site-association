@@ -9,6 +9,10 @@
           {
             "/": "/hexchess/join/*",
             "comment": "A Hex Chess game's invite"
+          },
+          {
+            "/": "/hexchess/game",
+            "comment": "A finished Hex Chess game, to step through"
           }
         ]
       }
