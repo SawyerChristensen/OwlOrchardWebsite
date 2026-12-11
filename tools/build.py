@@ -51,6 +51,7 @@ APPS = [
              "and ranked online matches against friends.",
         pills=["Board game", "25 languages"],
         privacy="/privacy-hex-chess.html",
+        updated="December 11, 2026",
         meta_desc="Hex Chess brings Gli&#324;ski&rsquo;s hexagonal chess to iPhone and iPad — "
                   "a CPU opponent, pass-and-play, ranked online matches, and Game Center achievements. Free.",
         category="GameApplication", os="iOS 17.0 or later",
@@ -520,10 +521,10 @@ def build_hexchess():
 ])}
 
       <h2>Privacy</h2>
-      <p>Playing offline against the CPU or passing the device around collects nothing at all.
-      If you sign in for online play, a display name and avatar are stored so opponents can
-      see who they are playing; your email is used for authentication and never shown to
-      anyone. Read the <a href="{a['privacy']}">full privacy policy</a>.</p>
+      <p>Games against the CPU and pass-and-play stay on your device. For online play, Hex Chess
+      keeps your name, photo, flag, rating, and games on Owl Orchard&rsquo;s own server, so opponents
+      can see who they are playing. No ads, no analytics, nothing sold. Read the
+      <a href="{a['privacy']}">full privacy policy</a>.</p>
     </div>
   </div>
 </section>
@@ -1749,46 +1750,100 @@ def build_pocketpoker_privacy():
         inner, rights=POCKET_RIGHTS, updated=a["updated"])
 
 
+HEXCHESS_RIGHTS = f"""
+      <h2>Your rights</h2>
+      <p>Privacy laws including the GDPR and the CCPA give you the right to access, correct,
+      delete, and port the personal information a company holds about you, and to opt out of
+      its sale. For what Owl Orchard&rsquo;s server holds &mdash; your player ID, name, photo, flag,
+      rating, achievements, and games &mdash; email the address below. Your flag can be changed
+      in the app at any time. Owl Orchard does not sell personal information or share it for
+      advertising.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If this policy changes, the updated version is posted on this page with a new date.
+      Material changes are noted in the app&rsquo;s release notes.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Owl Orchard LLC<br>
+        Oregon, United States<br>
+        <a href="mailto:{EMAIL}">{EMAIL}</a>
+      </p>"""
+
+
 def build_privacy_hexchess():
     a = BY["hexchess"]
-    inner = """      <p>Hex Chess is published by Owl Orchard. This policy explains what the app does and does
-      not do with information.</p>
-      <p>Playing offline &mdash; single player against the CPU, or passing one device back and forth
-      &mdash; involves no account and collects nothing. Everything below applies only if you choose
-      to sign in for online play.</p>
+    inner = """      <p>Hex Chess is published by Owl Orchard LLC, an Oregon limited liability company. This
+      policy covers Hex Chess 2.0 and later on iPhone, iPad, and Mac, and its iMessage app; how
+      earlier versions kept accounts is explained under <a href="#before-2">Accounts from before
+      2.0</a>. The short version: games against the CPU and pass-and-play stay on your device.
+      For online play, the app keeps an account on Owl Orchard&rsquo;s own server, under your Game
+      Center sign-in or as a guest: your name, photo, flag, rating, and online games. There are
+      no ads and no analytics, and nothing is sold.</p>
 
-      <h2>Information collected when you sign in</h2>
-      <p>Signing in is optional, and exists so that online multiplayer, achievements, and the
-      leaderboard can work. Depending on how you sign in:</p>
+      <h2>Your account on the server</h2>
+      <p>Every copy of the app has an account on Owl Orchard&rsquo;s server, made when the app first
+      opens, so that it is ready for online play.</p>
+      <p><strong>As a guest.</strong> If you are not signed in to Game Center, the app makes a
+      random key and keeps it in this device&rsquo;s keychain. The server turns that key into a player
+      ID. A guest account has no name, photo, rating, or contact details attached to it. A guest
+      account nobody has used for 180 days is deleted.</p>
+      <p><strong>With Game Center.</strong> If you are signed in to Game Center on the device, Apple
+      confirms to Owl Orchard&rsquo;s server who you are each time the app opens, and a guest account
+      you were playing as becomes yours. The server keeps:</p>
       <ul>
-        <li><strong>Sign in with Apple or Game Center</strong> &mdash; a first name, and your Game
-        Center icon if you have one.</li>
-        <li><strong>Sign in with Google</strong> &mdash; a display name, a profile image, and an email
-        address used internally only.</li>
-        <li><strong>Email and password</strong> &mdash; the email address you register with, used for
-        authentication and account recovery.</li>
+        <li><strong>Your Game Center player ID and nickname.</strong> The ID is one Apple creates for
+        Owl Orchard&rsquo;s games, not your Apple Account. Your Game Center nickname is your name in
+        Hex Chess.</li>
+        <li><strong>Your Game Center photo</strong>, if you have one, as a small image.</li>
+        <li><strong>Your flag</strong>: a country, taken at first from your device&rsquo;s region
+        setting, which you can change in your profile. It is not your location.</li>
+        <li><strong>Your rating</strong>, which starts at 1000, and <strong>the achievements you have
+        earned</strong>, with the few counts behind them, such as how many games you have won.</li>
       </ul>
-      <p>Only your display name and profile picture are ever shown to another player, and only
-      during an online game you have chosen to join. Your email address is never shown to anyone
-      and is used solely for authentication and support.</p>
+      <p>Achievements are also reported to Apple&rsquo;s Game Center.</p>
 
-      <h2>How that information is used</h2>
-      <ul>
-        <li>To enable online multiplayer between you and an opponent you have shared a game
-        code with.</li>
-        <li>To display a name and avatar during that game.</li>
-        <li>To store your game progress, achievements, and Elo rating against your account.</li>
-      </ul>
-      <p>It is not used for advertising, it is not profiled, and it is never sold, rented, or
-      shared with any third party.</p>
+      <h2>Online games</h2>
+      <p>The server referees every online game: the app sends it each of your moves, and it tells
+      your opponent, decides how the game ended, and works out both players&rsquo; new ratings.
+      Resignations and draw offers go through it too. While a game is being played, and for 7 days
+      after it ends, the server keeps the whole game: who is playing, every move, and how it ended.
+      A game nobody joins is deleted after 7 days. After that the server keeps only a short record
+      of each game &mdash; its two players&rsquo; IDs, the result, the ratings before and after, and the
+      day &mdash; so that ratings stay fair.</p>
+      <p>Your opponent sees your name, flag, and rating, and your photo except in a Random Match,
+      where strangers&rsquo; photos are not shown. While you wait for a Random Match, the server holds
+      your place in the queue with your rating.</p>
+      <p>When you host a game, the server gives it a six-letter code. Anyone with the code, or the
+      invite link you share (<code>owlorchard.com/hexchess/join/&hellip;</code>), can join it. The
+      invite page shows only the code.</p>
 
-      <h2>Where it is stored</h2>
-      <p>Account and match data is stored using Google&rsquo;s Firebase infrastructure, encrypted in
-      transit and at rest, with access restricted to the studio. Achievements are also
-      reported to Apple&rsquo;s Game Center, governed by
-      <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple&rsquo;s privacy policy</a>.
-      A local copy of your profile is cached on your device so the app still works without a
-      connection.</p>
+      <h2>The leaderboard</h2>
+      <p>Players signed in to Game Center have a rating, and the 100 highest-rated are on the
+      leaderboard, which everyone playing Hex Chess can see, with their name, flag, rating, and
+      photo. Guests are not on it. Anyone playing Hex Chess who has your player ID, for example from
+      a shared game, can see the same four things. Photos are served from the server&rsquo;s own web
+      address, which anyone who has it can open. Owl Orchard may keep an offensive name off the
+      leaderboard.</p>
+
+      <h2>Notifications and the Lock Screen</h2>
+      <p>If you allow notifications, the app sends the server a notification token for this device,
+      with your choice under Settings &rsaquo; Online Turn Notification. The server keeps one token
+      for each of your devices and uses it to tell you, through Apple&rsquo;s Push Notification service,
+      when an opponent moves, resigns, or offers or accepts a draw. The notification names your
+      opponent.</p>
+      <p>While an online game is on your Lock Screen as a Live Activity, the app gives the server a
+      token for it, and the server sends the game&rsquo;s position to it after each of your
+      opponent&rsquo;s moves. That token is deleted when the game ends.</p>
+      <p>The daily puzzle&rsquo;s reminder is scheduled on your device and involves no server.</p>
+
+      <h2>Server logs and where data is kept</h2>
+      <p>Like any website, the server sees your device&rsquo;s IP address when the app connects. It is
+      not stored with your account. It is used to limit how fast one address can sign in or make
+      games, and it can appear in the server&rsquo;s logs, which record each request and are kept for
+      7 days to keep the server running and fix problems. The server, its database, and the photos
+      run on Cloudflare, which hosts them for Owl Orchard. Data is encrypted in transit and at
+      rest, and only Owl Orchard can reach it.</p>
 
       <h2>Sharing a finished game</h2>
       <p>When a game ends you can share it as a link. The link itself holds the whole game: its
@@ -1799,22 +1854,72 @@ def build_privacy_hexchess():
       no copy of the game and no log of the link. Anyone the link reaches can read what it
       holds.</p>
 
-      <h2>What is never collected</h2>
-      <p>Hex Chess contains no advertising frameworks and no third-party analytics or attribution
-      SDKs. It does not collect your location, your contacts, or advertising identifiers, and it
-      does not track you across other apps or websites.</p>
+      <h2>Playing nearby and over FaceTime</h2>
+      <p>A game nearby goes over Bluetooth, straight between the two devices. While you look for
+      someone, your device announces your name and flag to the devices near you that are looking
+      too. Once you are paired, the two devices send each other the moves and a small copy of each
+      player&rsquo;s photo. None of it passes through Owl Orchard&rsquo;s server, and games nearby are
+      not rated. A game over a FaceTime call works the same way through Apple&rsquo;s SharePlay.</p>
 
-      <h2>Your choices</h2>
+      <h2>Playing in Messages</h2>
+      <p>Games in the iMessage app travel as messages inside your own conversation, handled by
+      Apple&rsquo;s Messages framework and subject to Apple&rsquo;s encryption and privacy practices. A
+      message holds the moves of the game and an identifier Messages gives each person in the
+      conversation, so the app can tell the two players apart. The iMessage app never contacts
+      Owl Orchard&rsquo;s server, and it does not access your contacts or your message history.</p>
+
+      <h2>On your device</h2>
+      <p>Your settings, saved games, puzzle streak, and a copy of your profile are kept on your
+      device, so the app works without a connection. The iMessage app shares the settings with the
+      app, on the device. Deleting the app removes them.</p>
+
+      <h2>Game Center</h2>
+      <p>Achievements and your Game Center profile belong to Apple&rsquo;s Game Center, governed by
+      <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple&rsquo;s privacy policy</a>.</p>
+
+      <h2 id="before-2">Accounts from before 2.0</h2>
+      <p>Hex Chess 1.x kept accounts in Google&rsquo;s Firebase, signed in with Apple, Google, or an
+      email address and password. Hex Chess 2.0 moves online play to Owl Orchard&rsquo;s own server:</p>
       <ul>
-        <li>Play without signing in at all &mdash; single player and pass-and-play need no account.</li>
-        <li>Change your display name at any time from the profile menu.</li>
-        <li>Ask for your account and its sign-in data to be deleted by emailing the address
-        below.</li>
-      </ul>"""
+        <li>When 2.0 is released, every signed-in 1.x account is copied to the server: its player
+        ID, name, flag, rating, achievements, and photo, and, for an email-and-password account, the
+        email address, but never the password. Until six months after 2.0, players still on 1.x go
+        on playing each other on Firebase, and the server copies their ratings once a night.</li>
+        <li>The first time 2.0 opens on a device that was signed in to 1.x, it sends that sign-in
+        to the server once, so the server can join you to your account.</li>
+        <li>2.0 offers Sign in with Apple and Google only to bring a 1.x account over, and makes no
+        new accounts with them, or with an email address. If you sign in with Google, the server keeps your Google
+        account&rsquo;s ID and a link to its profile picture, which the app shows ahead of your Game
+        Center photo. An email address is used only to find your account if you write to support,
+        and is never shown to anyone.</li>
+        <li>Twelve months after 2.0, 1.x&rsquo;s sign-ins and player records are deleted from
+        Firebase.</li>
+      </ul>
+
+      <h2>What is never collected</h2>
+      <p>Hex Chess contains no advertising and no third-party analytics or attribution software. It
+      does not collect your location, your contacts, or advertising identifiers, and it does not
+      track you across other companies&rsquo; apps or websites.</p>
+
+      <h2>Children</h2>
+      <p>Hex Chess is a game for a general audience and is not directed to children. No
+      information is knowingly collected from children beyond what any player&rsquo;s Game Center
+      sign-in provides. If you believe a child&rsquo;s information is on the server, email the address
+      below and it will be deleted.</p>
+
+      <h2>Deleting your account</h2>
+      <p>A 1.x account that has not moved to Game Center can be deleted in the app, from your
+      profile. For any other account, email the address below with the Game Center nickname you
+      play under. Deleting an account removes its player ID, name, photo, flag, rating,
+      achievements, sign-ins, and notification tokens from the server. The short records of games
+      you played keep a bare player ID, with no name, so that your opponents&rsquo; ratings stay
+      right. The server&rsquo;s backups roll over within 30 days. To remove what the app keeps on your
+      device, delete the app.</p>"""
     privacy_page(a,
-        "Play offline and nothing is collected. Sign in for online play and a display name, "
-        "avatar, and rating are stored so opponents can see who they are playing.", inner,
-        updated="December 10, 2026")
+        "Games against the CPU and pass-and-play stay on your device. For online play, Hex Chess "
+        "keeps your name, photo, flag, rating, and games on Owl Orchard&rsquo;s server. No ads, no "
+        "analytics, nothing sold.", inner,
+        rights=HEXCHESS_RIGHTS, updated=a["updated"])
 
 
 def build_privacy_politica():
@@ -1929,8 +2034,8 @@ def build_privacy_index():
           <span class="more" aria-hidden="true">Read &rarr;</span>
         </div>
       </a>""" for a, s in [
-        (BY["hexchess"], "Nothing collected offline. Sign in for online play and a display "
-                         "name, avatar, and rating are stored."),
+        (BY["hexchess"], "Games against the CPU stay on your device. Online play keeps your "
+                         "name, photo, flag, rating, and games on our server."),
         (BY["politica"], "Nothing collected. Location is resolved on device and never "
                          "transmitted."),
         (BY["prism"],    "Nothing collected, nothing recorded. The current track is looked up "
