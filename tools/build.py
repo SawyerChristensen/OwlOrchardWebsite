@@ -51,6 +51,7 @@ APPS = [
              "and ranked online matches against friends.",
         pills=["Board game", "25 languages"],
         privacy="/privacy-hex-chess.html",
+        support="/hexchess/support.html",
         updated="December 11, 2026",
         meta_desc="Hex Chess brings Gli&#324;ski&rsquo;s hexagonal chess to iPhone and iPad — "
                   "a CPU opponent, pass-and-play, ranked online matches, and Game Center achievements. Free.",
@@ -793,6 +794,140 @@ def build_hexchess_invite():
          card="summary_large_image")
 
 
+# Hex Chess's support page, owlorchard.com/hexchess/support: its App Store Support URL from 2.0, in
+# place of the GitHub page 1.x named. Its answers are 2.0's, as the Chexx repository's CLAUDE.md
+# describes the app: change one when the app changes.
+def build_hexchess_support():
+    a = BY["hexchess"]
+    body = f"""
+<section class="hero {a['theme']}" style="padding-bottom:clamp(28px,4vw,40px)">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eyebrow">Support</span>
+      <h1>{a['name']}</h1>
+      <p class="lede">Found a bug, spotted a bad translation, or have a question? Write to
+      <a href="mailto:{EMAIL}">{EMAIL}</a>. Every message is read, and answered by the person who
+      built the app.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:{EMAIL}">Email support</a>
+      </div>
+      <p class="small"><a href="/{a['slug']}">Back to {a['short']}</a> &middot;
+      <a href="{a['privacy']}">Privacy policy</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section {a['theme']}" style="padding-top:clamp(34px,5vw,50px)">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Reporting a bug</h2>
+      <p>Say what you were doing right before it went wrong, whether you were playing the CPU,
+      online, nearby, or in Messages, and on which iPhone, iPad, or Mac. A screenshot is worth
+      several paragraphs. Bad translations count as bugs too: if something reads badly in your
+      language, that is genuinely useful to hear, and it will get fixed.</p>
+
+      <h2>Your account</h2>
+
+      <h3>Do I need an account?</h3>
+      <p>There is nothing to sign up for. If you are signed in to Game Center, Hex Chess uses that:
+      your Game Center nickname is your name, and you get an Elo rating, a place on the
+      leaderboard, and your achievements on every device. If you aren&rsquo;t, you play as a guest,
+      and can do everything else &mdash; play the CPU, pass and play, the daily puzzle, and online
+      games &mdash; without a rating.</p>
+
+      <h3>How do I sign in to Game Center?</h3>
+      <p>On an iPhone or iPad, open Settings, tap Game Center, and sign in with your Apple Account.
+      On a Mac, open System Settings and click Game Center. Then open Hex Chess again.</p>
+
+      <h3>I played Hex Chess before 2.0. Where is my account?</h3>
+      <p>The first time 2.0 opens on a device that was signed in to the old version, it brings
+      your account over by itself, with its rating and achievements. On another device, open your
+      Profile, tap <strong>Signed in before 2.0?</strong>, and sign in with Apple or Google as you
+      did before. If you signed in with an email address and password, or your old rating
+      isn&rsquo;t there, email us with the name you played under and we&rsquo;ll sort it out.</p>
+
+      <h3>I have a new iPhone. Where are my rating and achievements?</h3>
+      <p>They belong to your Game Center account, not the device: sign in to Game Center with the
+      same account and they are there. Games against the CPU are saved on the device they were
+      played on.</p>
+
+      <h3>How do I delete my account?</h3>
+      <p>Email us with the Game Center nickname you play under, and it will be deleted. An account
+      from before 2.0 that hasn&rsquo;t moved to Game Center can also be deleted in the app, from
+      your Profile. The <a href="{a['privacy']}">privacy policy</a> says what is kept, and for how
+      long.</p>
+
+      <h2>Playing with friends</h2>
+
+      <h3>How do I play a friend?</h3>
+      <p>Everyone who plays needs Hex Chess installed. Then:</p>
+      <ul>
+        <li><strong>Online.</strong> Tap Online, then Host, and send your friend the game&rsquo;s
+        code. Share Code sends a link that opens the game in Hex Chess, or they can type the code
+        under Online &rsaquo; Join. Random Match finds you an opponent instead.</li>
+        <li><strong>In Messages.</strong> Open Hex Chess from the apps in a conversation and start
+        a game, or tap iMessage under Host. Each move is a message, played at your own pace.</li>
+        <li><strong>Nearby.</strong> Both of you tap Online, then Join, then Bluetooth. No internet
+        needed.</li>
+        <li><strong>On a FaceTime call.</strong> While you are on the call, SharePlay is on the main
+        menu. One of you taps it, and the other taps Join in FaceTime.</li>
+        <li><strong>On one device.</strong> Pass &amp; Play, handing it back and forth.</li>
+      </ul>
+
+      <h3>My friend has an older version of Hex Chess.</h3>
+      <p>Games in Messages work between every version. Online, Bluetooth, and SharePlay games need
+      Hex Chess 2.0 on both devices, so ask your friend to update from the App Store.</p>
+
+      <h3>Which games are rated?</h3>
+      <p>Online games between two players signed in to Game Center. Everyone starts at 1000.
+      Games against the CPU or a guest, and games passed and played, in Messages, over Bluetooth,
+      or over SharePlay, are not rated.</p>
+
+      <h3>How do I know when it&rsquo;s my move?</h3>
+      <p>Hex Chess sends a notification when your opponent moves in an online game. Turn it on or
+      off for each device with Online Turn Notification in the app&rsquo;s settings.</p>
+
+      <h2>The game</h2>
+
+      <h3>How is hexagonal chess different?</h3>
+      <p>The board has 91 hexagonal tiles in three shades, so each side has three bishops, one for
+      each shade, and a rook moves in six directions rather than four. The Learn tab goes through
+      every piece, with a board to try it on. One rule surprises people: stalemate is not a draw.
+      The player who stalemates scores three quarters of a point, and the other a quarter.</p>
+
+      <h3>How does the daily puzzle work?</h3>
+      <p>Everyone gets the same puzzle each day, a mate in two or three moves. Hint points to the
+      piece to move, and Show next move makes one of your moves for you. The day counts toward
+      your streak as long as you make the last move yourself.</p>
+
+      <h3>Can I take a move back?</h3>
+      <p>Against the CPU and in pass and play, yes: the arrow under the board takes back your last
+      move. Online, a move is final.</p>
+
+      <h3>Can I change how the board looks?</h3>
+      <p>Open the settings (the gear at the top of the screen, or Hex Chess &rsaquo; Settings on a
+      Mac). Theme has three colors for the board, and there you can also turn the legal-move dots,
+      the coordinates round the board, and the sounds on or off. Low Motion calms the
+      animations.</p>
+
+      <h3>Does Hex Chess cost anything?</h3>
+      <p>No. It is free, with no ads and no purchases.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Owl Orchard LLC<br>
+        Oregon, United States<br>
+        <a href="mailto:{EMAIL}">{EMAIL}</a>
+      </p>
+    </div>
+  </div>
+</section>
+"""
+    page(a["support"].lstrip("/"), "Support — Hex Chess — Owl Orchard",
+         "Support and frequently asked questions for Hex Chess.", body,
+         theme=a["theme"], icon=a["icon"])
+
+
 def build_politica():
     a = BY["politica"]
     body = f"""
@@ -1335,18 +1470,8 @@ def build_support():
       genuinely useful to hear and it will get fixed.</p>
 
       <h2 id="hex-chess">Hex Chess</h2>
-
-      <h3>How do I see my achievements?</h3>
-      <p>Sign in from the profile menu. Achievements and your Elo rating are tied to your
-      account rather than the device, so they follow you to a new phone.</p>
-
-      <h3>Can I play against a friend?</h3>
-      <p>Yes. Create an online game, send your friend the game code it gives you, and they
-      join from their own copy. You can also pass one device back and forth, or play the CPU.</p>
-
-      <h3>Do I have to make an account?</h3>
-      <p>Only for online play, achievements, and the leaderboard. Single player and pass-and-play
-      work with no account at all.</p>
+      <p>Hex Chess has its own support page, with answers about accounts, playing friends, and the
+      daily puzzle: <a href="/hexchess/support.html">owlorchard.com/hexchess/support</a>.</p>
 
       <h2 id="politica">Politica</h2>
 
@@ -2211,6 +2336,7 @@ if __name__ == "__main__":
     build_home()
     build_hexchess()
     build_hexchess_invite()
+    build_hexchess_support()
     build_politica()
     build_prism()
     build_cardgames()

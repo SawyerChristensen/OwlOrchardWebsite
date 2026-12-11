@@ -11,6 +11,7 @@ public/
   index.html                            Home — studio intro + all five apps
   hex-chess.html                        Hex Chess (owlorchard.com/hexchess redirects here)
   hexchess/invite.html                  A Hex Chess game's invite, served for every /hexchess/join/<code>
+  hexchess/support.html                 Support — Hex Chess (its App Store Support URL, from 2.0)
   politica.html                         Politica: Congress Tracker
   prism.html                            Prism — Music Visualizer
   card-games-for-imessage.html          Card Games for iMessage
