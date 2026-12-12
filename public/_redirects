@@ -5,4 +5,5 @@
 /privacy-poker.html /pocketpoker/privacy 301
 /privacy-poker /pocketpoker/privacy 301
 /hexchess /hex-chess 301
+/cardgamesforimessage /card-games-for-imessage 301
 /hexchess/join/* /hexchess/invite 200

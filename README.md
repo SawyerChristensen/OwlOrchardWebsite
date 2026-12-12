@@ -16,7 +16,7 @@ public/
   hexchess/support.html                 Support — Hex Chess (its App Store Support URL, from 2.0)
   politica.html                         Politica: Congress Tracker
   prism.html                            Prism — Music Visualizer
-  card-games-for-imessage.html          Card Games for iMessage
+  card-games-for-imessage.html          Card Games for iMessage (owlorchard.com/cardgamesforimessage redirects here)
   pocketpoker.html                      Pocket Poker (owlorchard.com/pocketpoker)
   pocketpoker/support.html              Support — Pocket Poker (its App Store Support URL)
   pocketpoker/privacy.html              Privacy — Pocket Poker (its App Store Privacy Policy URL)
@@ -31,7 +31,9 @@ public/
   robots.txt, sitemap.xml, app-ads.txt   app-ads.txt: Google AdMob, for Poker's ads
   _redirects                            Old addresses (/about → the home page, Poker's → /pocketpoker, its privacy
                                         → /pocketpoker/privacy),
-                                        and /hexchess/join/* → the invite page, the address kept (a 200 rewrite)
+                                        /hexchess and /cardgamesforimessage → those apps' pages (their App Store
+                                        Marketing URLs), and /hexchess/join/* → the invite page, the address kept
+                                        (a 200 rewrite)
   _headers                              The association file's Content-Type (application/json)
   .well-known/apple-app-site-association  Which app opens which links here: Hex Chess, /hexchess/join/*
                                         and /hexchess/game

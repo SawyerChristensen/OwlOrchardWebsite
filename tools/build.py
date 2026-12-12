@@ -2420,6 +2420,8 @@ APP_ADS = """google.com, pub-8402492093831742, DIRECT, f08c47fec0942fa0
 # moved to /pocketpoker, /pocketpoker/support and /pocketpoker/privacy, the addresses on its App Store
 # listing. Then Hex Chess: /hexchess, the address its invites are under, is its page; and every invite,
 # whatever its code, is served the one invite page (a 200 rewrite: the address stays the invite's).
+# /hexchess and /cardgamesforimessage, each its page's address without the dashes, are the Marketing URLs
+# on the two apps' App Store listings: take neither away.
 REDIRECTS = f"""/about.html / 301
 /about / 301
 /poker-for-imessage.html /pocketpoker 301
@@ -2427,6 +2429,7 @@ REDIRECTS = f"""/about.html / 301
 /privacy-poker.html /pocketpoker/privacy 301
 /privacy-poker /pocketpoker/privacy 301
 /hexchess /hex-chess 301
+/cardgamesforimessage /card-games-for-imessage 301
 {HEXCHESS_INVITE_PATH}* /hexchess/invite 200
 """
 
