@@ -181,7 +181,7 @@ BY = {a["key"]: a for a in APPS}
 # Hex Chess invite's link had the owl for its icon.
 FAVICON = {a["icon"]: a["favicon"] for a in APPS if "favicon" in a}
 
-NAV = [("/#apps", "Apps"), ("/about.html", "About"), ("/support.html", "Support")]
+NAV = [("/#apps", "Apps"), ("/support.html", "Support")]
 
 
 # ---------------------------------------------------------------- page chrome
@@ -306,7 +306,6 @@ def footer():
       <div>
         <h4>Studio</h4>
         <ul>
-          <li><a href="/about.html">About</a></li>
           <li><a href="/support.html">Support</a></li>
           <li><a href="{DEVELOPER}" rel="noopener">App Store</a></li>
           <li><a href="{GH}" rel="noopener">GitHub</a></li>
@@ -580,7 +579,7 @@ def build_home():
     Messages, hexagonal chess, a music visualizer for the Mac, a Congress tracker, and poker.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#apps">Explore the apps</a>
-      <a class="btn btn-ghost" href="/about.html">About the studio</a>
+      <a class="btn btn-ghost" href="{DEVELOPER}" rel="noopener">On the App Store</a>
     </div>
     <ul class="dock" aria-label="The apps">{dock}
     </ul>
@@ -1526,6 +1525,10 @@ def build_pocketpoker_support():
 
 
 # ================================================================== about
+#
+# Not built: the site is the apps and Support, and /about goes to the home page (REDIRECTS). To bring
+# the page back, call build_about() in main again, and give it its place in NAV, the footer's list,
+# the sitemap's urls and the README, taking its two lines out of REDIRECTS.
 
 def build_about():
     apps = ", ".join(f'<a href="/{a["slug"]}">{a["short"]}</a>' for a in APPS[:-1])
@@ -1535,7 +1538,7 @@ def build_about():
   <div class="wrap">
     <div class="prose">
       <span class="eyebrow">About</span>
-      <h1>An independent studio, small on purpose.</h1>
+      <h1>Independent apps for iPhone, iPad and Mac.</h1>
       <p class="lede">Owl Orchard builds native apps and games for iPhone, iPad, and Mac, written
       in Swift and SwiftUI.</p>
     </div>
@@ -1591,9 +1594,8 @@ def build_support():
     <div class="prose">
       <span class="eyebrow">Support</span>
       <h1>How can we help?</h1>
-      <p class="lede">Write to <a href="mailto:{EMAIL}">{EMAIL}</a> about any of the five apps.
-      Owl Orchard is a small studio, so give it a day or two &mdash; but every message is read, and
-      answered by someone who worked on the app you are writing about.</p>
+      <p class="lede">Write to <a href="mailto:{EMAIL}">{EMAIL}</a> if you encounter a bug.
+      Every message is read and answered as quickly as possible.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="mailto:{EMAIL}">Email support</a>
       </div>
@@ -1663,14 +1665,16 @@ def build_support():
         made on the same device usually appears immediately.</li>
         <li>Check that both devices are signed into the same iCloud account with iCloud Drive
         enabled. Syncing can take a minute or two after a purchase.</li>
-        <li>Use <strong>Restore Purchases</strong> in the card back menu.</li>
+        <li>In the themes menu, tap a price to reveal the <strong>Restore Purchases</strong>
+        button, then tap it.</li>
       </ul>
       <p>If it still has not shown up, email the name of the card back and which app you bought
       it in, and it will get sorted out.</p>
 
       <h3>I have a new iPhone. Do I have to buy my card backs again?</h3>
-      <p>No. Sign in with the same Apple Account and use <strong>Restore Purchases</strong>.
-      Purchases are tied to the account, not the device.</p>
+      <p>No. Sign in with the same Apple Account, open the themes menu, and tap a price to
+      reveal the <strong>Restore Purchases</strong> button. Purchases are tied to the account,
+      not the device.</p>
 
       <h3>Does my friend need the app installed?</h3>
       <p>Both players do, to take turns. If someone in the thread does not have it, the
@@ -2416,7 +2420,9 @@ APP_ADS = """google.com, pub-8402492093831742, DIRECT, f08c47fec0942fa0
 # moved to /pocketpoker, /pocketpoker/support and /pocketpoker/privacy, the addresses on its App Store
 # listing. Then Hex Chess: /hexchess, the address its invites are under, is its page; and every invite,
 # whatever its code, is served the one invite page (a 200 rewrite: the address stays the invite's).
-REDIRECTS = f"""/poker-for-imessage.html /pocketpoker 301
+REDIRECTS = f"""/about.html / 301
+/about / 301
+/poker-for-imessage.html /pocketpoker 301
 /poker-for-imessage /pocketpoker 301
 /privacy-poker.html /pocketpoker/privacy 301
 /privacy-poker /pocketpoker/privacy 301
@@ -2457,7 +2463,7 @@ def build_extras():
     (OUT / ".well-known").mkdir(exist_ok=True)
     (OUT / ".well-known" / "apple-app-site-association").write_text(APPLE_APP_SITE_ASSOCIATION, encoding="utf-8")
 
-    urls = ["/", "/about.html", "/support.html", "/privacy.html"]
+    urls = ["/", "/support.html", "/privacy.html"]
     urls += ["/" + a["slug"] for a in APPS]
     urls += [a["privacy"] for a in APPS]
     urls += [a["support"] for a in APPS if a.get("support")]
@@ -2487,7 +2493,7 @@ if __name__ == "__main__":
     build_cardgames()
     build_poker()
     build_pocketpoker_support()
-    build_about()
+    # build_about()      not built: see the note above build_about
     build_support()
     build_privacy_index()
     build_privacy_hexchess()
