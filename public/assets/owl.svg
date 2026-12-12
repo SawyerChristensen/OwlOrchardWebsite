@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -575 2000 2000">
   <style>
-    svg { color: #2f5d3f; }
-    @media (prefers-color-scheme: dark) { svg { color: #fbfaf7; } }
+    svg { color: #0f8a5c; }
+    @media (prefers-color-scheme: dark) { svg { color: #f5f5f7; } }
   </style>
   <g fill="currentColor">
     <rect width="425" height="100"/>

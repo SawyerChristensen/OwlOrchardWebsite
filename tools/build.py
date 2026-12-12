@@ -38,87 +38,137 @@ OWL = (
 
 # ---------------------------------------------------------------- app catalog
 
+# The App Store, with no country in the address: Apple sends each visitor to their own storefront.
+STORE = "https://apps.apple.com/app/"
+DEVELOPER = "https://apps.apple.com/developer/owl-orchard-llc/id1803902058"
+
+# The most popular app first: all-time App Store downloads, counted from the sales reports on
+# 12 December 2026 (Card Games far ahead; then Hex Chess, Prism, Politica; Pocket Poker, a month old,
+# last). Every list of the apps follows this order: the home page, the footer, the sitemap.
+#
+# `shots` is the app's App Store listing, as tools/shots.py cut it into public/assets/shots/<key>/:
+#   size   one slide, in the larger of its two files (720 px wide; 1600 for a Mac app's)
+#   alts   what each slide shows, in the store's order: one per slide
+#   langs  the other languages there are slides in, and how many of the slides each has
+#   pick   the three slides on the app's card on the home page
+#   wide   a Mac app: landscape slides
 APPS = [
-    dict(
-        key="hexchess", slug="hex-chess.html", theme="t-hexchess",
-        name="Hex Chess", short="Hex Chess",
-        tagline="Chess, one ring wider.",
-        icon="/assets/hexchess-icon.png",
-        favicon="/assets/hexchess-flat-192.png",
-        sub="iPhone &amp; iPad", status="live",
-        store="https://apps.apple.com/us/app/hex-chess/id6743667749",
-        desc="Gli&#324;ski&rsquo;s 1936 hexagonal chess, with a CPU opponent, pass-and-play mode, "
-             "and ranked online matches against friends.",
-        pills=["Board game", "25 languages"],
-        privacy="/privacy-hex-chess.html",
-        support="/hexchess/support.html",
-        updated="December 11, 2026",
-        meta_desc="Hex Chess brings Gli&#324;ski&rsquo;s hexagonal chess to iPhone and iPad — "
-                  "a CPU opponent, pass-and-play, ranked online matches, and Game Center achievements. Free.",
-        category="GameApplication", os="iOS 17.0 or later",
-    ),
-    dict(
-        key="politica", slug="politica.html", theme="t-politica",
-        name="Politica: Congress Tracker", short="Politica",
-        tagline="Congress, made legible.",
-        icon="/assets/politica-icon.png",
-        sub="iPhone &amp; iPad", status="live",
-        store="https://apps.apple.com/us/app/politica-congress-tracker/id6786447664",
-        desc="Track your representatives, follow every bill and roll-call vote, and see the "
-             "money moving behind the campaigns.",
-        pills=["Reference", "English &amp; Spanish"],
-        privacy="/privacy-politica.html",
-        meta_desc="Politica tracks the U.S. Congress on your iPhone: your representatives, live bill "
-                  "progress, roll-call votes, campaign finance, and an interactive district map. Free.",
-        category="MobileApplication", os="iOS 18.0 or later",
-    ),
-    dict(
-        key="prism", slug="prism.html", theme="t-prism",
-        name="Prism &mdash; Music Visualizer", short="Prism",
-        tagline="Your music, alive.",
-        icon="/assets/prism-icon.png",
-        sub="Mac", status="live",
-        store="https://apps.apple.com/us/app/prism-music-visualizer/id6798428433?mt=12",
-        desc="Milkdrop visuals rendered live from whatever music your Mac is playing, with a curated "
-             "library of 7,500+ community presets.",
-        pills=["Music", "22 languages"],
-        privacy="/privacy-prism.html",
-        updated="November 30, 2026",
-        meta_desc="Prism renders classic Milkdrop visuals live from any audio playing on your Mac — "
-                  "2,500+ .milk presets, beat-synced album art, plus a matching screen saver. Free.",
-        category="MobileApplication", os="macOS 26.0 or later",
-    ),
     dict(
         key="cardgames", slug="card-games-for-imessage.html", theme="t-cardgames",
         name="Card Games for iMessage", short="Card Games",
-        tagline="Your seat at the table is ready!",
+        tagline="Gin Rummy, Crazy 8s and Golf, played right in your conversations.",
         icon="/assets/cardgames-icon.png",
-        sub="iMessage app", status="live",
-        store="https://apps.apple.com/us/app/card-games-for-imessage/id6757935828",
-        desc="Gin Rummy, Crazy 8s, and Golf, played a turn at a time inside the text threads "
-             "you are already in.",
-        pills=["Card game", "18 languages"],
+        sub="iMessage app", platforms="iPhone &middot; iPad &middot; Messages", badge="ios",
+        store=STORE + "card-games-for-imessage/id6757935828",
+        blurb="Three classic card games, played a turn at a time inside your text threads and group "
+              "chats. No accounts and no lobby: a game is just another message.",
         privacy="/privacy-card-games.html",
         meta_desc="Gin Rummy, Crazy 8s, and Golf played turn by turn inside your iMessage threads. "
                   "Free, no ads, no accounts, no tracking.",
         category="GameApplication", os="iOS 17.0 or later",
+        shots=dict(size=(720, 1558), langs={"de": 6}, pick=(1, 2, 3), alts=[
+            "Play cards in iMessage!",
+            "Crazy 8s, Gin Rummy and Golf",
+            "Simply text a game: a game of Gin Rummy sent in a Messages conversation",
+            "Customize your deck: a choice of card backs",
+            "One on one or a group chat: from texts to tournaments",
+            "A winning hand of Gin Rummy",
+        ]),
+    ),
+    dict(
+        key="hexchess", slug="hex-chess.html", theme="t-hexchess",
+        name="Hex Chess", short="Hex Chess",
+        tagline="Chess on 91 hexagons. Same pieces, new board.",
+        icon="/assets/hexchess-icon.png",
+        favicon="/assets/hexchess-flat-192.png",
+        sub="iPhone, iPad &amp; Mac", platforms="iPhone &middot; iPad &middot; Mac", badge="ios",
+        store=STORE + "hex-chess/id6743667749",
+        blurb="Gli&#324;ski&rsquo;s hexagonal chess. Rated online games, a computer opponent with four "
+              "difficulties, a daily checkmate puzzle, and games with friends by invite link, "
+              "Bluetooth, SharePlay or iMessage.",
+        privacy="/privacy-hex-chess.html",
+        support="/hexchess/support.html",
+        updated="December 11, 2026",
+        meta_desc="Hex Chess brings Gli&#324;ski&rsquo;s hexagonal chess to iPhone, iPad and Mac: rated "
+                  "online games, a computer opponent, a daily puzzle, and games with friends. Free.",
+        category="GameApplication", os="iOS 17.0 or later",
+        shots=dict(size=(720, 1561), langs={"de": 5}, pick=(1, 2, 4), alts=[
+            "Hex Chess. Chess 2: The Sequel! The main menu on an iPhone",
+            "Same game, new board: a game under way on the hexagonal board",
+            "Unlock achievements: a profile with an Elo rating and its achievements",
+            "A new puzzle every day: White to move, mate in two",
+            "Learn to play in minutes: how the rook moves on hexagons",
+        ]),
+    ),
+    dict(
+        key="prism", slug="prism.html", theme="t-prism",
+        name="Prism: Music Visualizer", short="Prism",
+        tagline="Whatever your Mac is playing, turned into light.",
+        icon="/assets/prism-icon.png",
+        sub="Mac", platforms="Mac", badge="mac",
+        store=STORE + "prism-music-visualizer/id6798428433?mt=12",
+        blurb="Turns whatever is playing on your Mac into real-time MilkDrop visuals, with more than "
+              "7,500 presets, beat-synced album art, and a matching screen saver.",
+        privacy="/privacy-prism.html",
+        updated="November 30, 2026",
+        meta_desc="Prism renders classic Milkdrop visuals live from any audio playing on your Mac — "
+                  "7,500+ .milk presets, beat-synced album art, plus a matching screen saver. Free.",
+        category="MobileApplication", os="macOS 26.0 or later",
+        shots=dict(size=(1600, 1000), wide=True, langs={"de": 1}, pick=(1, 3), alts=[
+            "Prism, music visualizer: 7,500+ presets",
+            "A preset in Prism: blue waves rolling across a red field",
+            "A preset in Prism: a pink and yellow kaleidoscope",
+            "A preset in Prism: rings of white light",
+        ]),
+    ),
+    dict(
+        key="politica", slug="politica.html", theme="t-politica",
+        name="Politica: Congress Tracker", short="Politica",
+        tagline="Your representatives, their votes, and who funds them.",
+        icon="/assets/politica-icon.png",
+        sub="iPhone &amp; iPad", platforms="iPhone &middot; iPad", badge="ios",
+        store=STORE + "politica-congress-tracker/id6786447664",
+        blurb="Follow the U.S. Congress: who represents you, how they vote, the bills they sponsor, "
+              "and the money behind their campaigns.",
+        privacy="/privacy-politica.html",
+        meta_desc="Politica tracks the U.S. Congress on your iPhone: your representatives, live bill "
+                  "progress, roll-call votes, campaign finance, and an interactive district map. Free.",
+        category="MobileApplication", os="iOS 18.0 or later",
+        shots=dict(size=(720, 1558), pick=(1, 2, 3), alts=[
+            "See bills in Congress: the feed of recent bills",
+            "Discover district maps: every congressional district on a map",
+            "Meet your representatives: two senators and a House member",
+            "Track their votes: a representative&rsquo;s voting history",
+            "Follow the money: a campaign&rsquo;s top PAC and individual funders",
+            "With Politica! Download on the App Store",
+        ]),
     ),
     dict(
         key="poker", slug="pocketpoker.html", theme="t-poker",
         name="Pocket Poker", short="Pocket Poker",
-        tagline="Deal a hand online, or into the group chat.",
+        tagline="Texas Hold&rsquo;em, Omaha and 7 Card Stud, online or in the group chat.",
         icon="/assets/poker-icon.png",
-        sub="iPhone and iPad", status="soon",
-        store=None,
-        desc="Texas Hold&rsquo;Em, Omaha, and 7 Card Stud: fast tables online, games dealt into "
-             "your group chats, and a free AI trainer. Coming soon.",
-        pills=["Card game", "20+ languages"],
+        sub="iPhone &amp; iPad", platforms="iPhone &middot; iPad &middot; Messages", badge="ios",
+        new=True,
+        store=STORE + "pocket-poker-texas-holdem/id6804515003",
+        blurb="Quick online tables, private games with friends, or a hand dealt into any group chat. "
+              "Ten leagues to climb, with lessons and puzzles along the way.",
         privacy="/pocketpoker/privacy.html",
         support="/pocketpoker/support.html",
         updated="November 25, 2026",
-        meta_desc="Texas Hold'Em, Omaha, and 7 Card Stud, online against other players or dealt "
-                  "into your iMessage threads. Free to play, no rake, no real money. Coming soon.",
+        meta_desc="Texas Hold'em, Omaha, and 7 Card Stud: fast online tables, private games with "
+                  "friends, or a hand dealt into your iMessage threads. Free to play, no real money.",
         category="GameApplication", os="iOS 26.0 or later",
+        shots=dict(size=(720, 1565), langs={"de": 8}, pick=(1, 2, 3), alts=[
+            "Online poker in seconds: a Quick Play table. Tap to play",
+            "Poker night with friends: a private table joined with a code. No sign-up",
+            "Get better every hand: the dealer explains the best play",
+            "Ten leagues to unlock",
+            "Chips refill every day: the daily chips",
+            "Dress your deck: card backs to choose from",
+            "Know your game: your playing style and statistics",
+            "Pocket Poker: 10,000 chips every day!",
+        ]),
     ),
 ]
 
@@ -134,21 +184,63 @@ FAVICON = {a["icon"]: a["favicon"] for a in APPS if "favicon" in a}
 NAV = [("/#apps", "Apps"), ("/about.html", "About"), ("/support.html", "Support")]
 
 
-def status_pill(app):
-    if app["status"] == "live":
-        return '<span class="pill pill-live">On the App Store</span>'
-    return '<span class="pill pill-soon">Coming soon</span>'
-
-
 # ---------------------------------------------------------------- page chrome
 
-def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, extra="", card="summary"):
+# In the <head>, before anything is drawn. `js` on <html> lets the stylesheet hide what only a script
+# shows. The rest gives a visitor the listing's slides in their own language, where there are slides in
+# it: each <img> names the languages it has (data-langs), and the first of the browser's languages
+# (navigator.languages, in the visitor's order) that is one of them wins, unless English comes first.
+# It watches the page being read and changes each picture's address as the picture arrives, before the
+# browser has drawn anything, so a lazy picture is fetched once, in the right language. (Changing them
+# from a script after the gallery fetched the English ones first, then the others.)
+# ?lang=de on any address shows that language whatever the browser's is, to check one.
+HEAD_JS = """<script>
+document.documentElement.className += " js";
+(function () {
+  var asked = /[?&]lang=([a-z]{2})/.exec(location.search);
+  var want = asked ? [asked[1]] : (navigator.languages || [navigator.language || "en"]);
+  if (!want.length || /^en/i.test(want[0]) || !("MutationObserver" in window)) return;
+  function localize(img) {
+    var have = img.getAttribute("data-langs").split(" ");
+    for (var i = 0; i < want.length; i++) {
+      var code = String(want[i]).toLowerCase().split("-")[0];
+      if (code === "en") return;
+      if (have.indexOf(code) < 0) continue;
+      img.setAttribute("srcset", img.getAttribute("srcset").replace(/\\/en\\//g, "/" + code + "/"));
+      img.setAttribute("src", img.getAttribute("src").replace("/en/", "/" + code + "/"));
+      return;
+    }
+  }
+  var watch = new MutationObserver(function (changes) {
+    for (var i = 0; i < changes.length; i++) {
+      var added = changes[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        if (added[j].nodeName === "IMG" && added[j].hasAttribute("data-langs")) localize(added[j]);
+      }
+    }
+  });
+  watch.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { watch.disconnect(); });
+})();
+</script>"""
+
+
+def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, extra="", card="summary",
+         image="/assets/og/owlorchard.jpg"):
     """`canonical` None: a page served at many addresses, each its own (an invite), names none.
-    `card` is how a link preview lays the page out: "summary_large_image" for one with a wide picture."""
+    `image` is the picture a link to the page is previewed with, 1200 x 630 (tools/shots.py makes one for
+    the studio and one for each app); None for a page that names its own in `extra`, with `card` saying
+    how a preview lays it out: "summary_large_image" for a wide picture."""
     ld = ""
     if jsonld:
         ld = ('\n<script type="application/ld+json">'
               + json.dumps(jsonld, separators=(",", ":")) + "</script>")
+    og_image = ""
+    if image:
+        card = "summary_large_image"
+        og_image = (f'<meta property="og:image" content="{SITE}{image}">\n'
+                    '<meta property="og:image:width" content="1200">\n'
+                    '<meta property="og:image:height" content="630">\n')
     touch_icon = FAVICON.get(icon, "/assets/owl-192.png")
     icon = FAVICON.get(icon, icon)
     return f"""<!DOCTYPE html>
@@ -162,14 +254,14 @@ def head(title, desc, canonical, theme="", icon="/assets/owl.svg", jsonld=None, 
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="{icon}" type="{'image/svg+xml' if icon.endswith('.svg') else 'image/png'}">
 <link rel="apple-touch-icon" href="{touch_icon}">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12140f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owl Orchard">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-{f'<meta property="og:url" content="{SITE}{canonical}">' + chr(10) if canonical else ""}<meta name="twitter:card" content="{card}">{ld}{extra}
-<script>document.documentElement.className += " js";</script>
+{f'<meta property="og:url" content="{SITE}{canonical}">' + chr(10) if canonical else ""}{og_image}<meta name="twitter:card" content="{card}">{ld}{extra}
+{HEAD_JS}
 </head>
 <body{f' class="{theme}"' if theme else ''}>
 
@@ -202,7 +294,7 @@ def footer():
 
       <div>
         <span class="foot-brand">{OWL}<span>Owl Orchard</span></span>
-        <p>An independent software studio in Oregon, building native apps for Apple platforms.</p>
+        <p>An independent studio building native apps for iPhone, iPad and Mac.</p>
       </div>
 
       <div>
@@ -216,8 +308,8 @@ def footer():
         <ul>
           <li><a href="/about.html">About</a></li>
           <li><a href="/support.html">Support</a></li>
+          <li><a href="{DEVELOPER}" rel="noopener">App Store</a></li>
           <li><a href="{GH}" rel="noopener">GitHub</a></li>
-          <li><a href="mailto:{EMAIL}">Email</a></li>
         </ul>
       </div>
 
@@ -232,7 +324,7 @@ def footer():
     </div>
 
     <div class="foot-legal">
-      <p>&copy; 2026 Owl Orchard LLC &mdash; Oregon, USA</p>
+      <p>&copy; 2026 Owl Orchard LLC</p>
       <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
   </div>
@@ -258,29 +350,40 @@ REVEAL_JS = """
   els.forEach(function (el) { io.observe(el); });
 })();
 
-// The panorama only needs a "scroll sideways" hint when it actually overflows.
+// A gallery's two arrows: shown by the stylesheet only where the strip overflows and there is a
+// mouse; each steps most of a screenful, and goes away at its own end of the strip.
 (function () {
-  var panos = document.querySelectorAll(".pano");
-  if (!panos.length) return;
-  function sync() {
-    for (var i = 0; i < panos.length; i++) {
-      var p = panos[i], hint = p.nextElementSibling;
-      if (!hint || !hint.classList.contains("pano-hint")) continue;
-      hint.classList.toggle("is-scrollable", p.scrollWidth > p.clientWidth + 4);
+  var boxes = document.querySelectorAll(".gallery");
+  for (var i = 0; i < boxes.length; i++) arrows(boxes[i]);
+  function arrows(box) {
+    var strip = box.querySelector(".shots");
+    var prev = box.querySelector(".gal-prev"), next = box.querySelector(".gal-next");
+    if (!strip || !prev || !next) return;
+    function sync() {
+      var most = strip.scrollWidth - strip.clientWidth;
+      box.classList.toggle("can-scroll", most > 8);
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft > most - 8;
     }
+    function step(way) {
+      strip.scrollBy({ left: way * Math.max(240, strip.clientWidth * 0.7), behavior: "smooth" });
+    }
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    strip.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    sync();
   }
-  window.addEventListener("load", sync);
-  window.addEventListener("resize", sync);
-  sync();
 })();
 </script>
 """
 
 
 def page(path, title, desc, body, current="", theme="", icon="/assets/owl.svg", jsonld=None, extra_head="",
-         has_address=True, card="summary"):
+         has_address=True, card="summary", image="/assets/og/owlorchard.jpg"):
     canonical = None if not has_address else "/" + path if path != "index.html" else "/"
-    html = (head(title, desc, canonical, theme, icon, jsonld, extra_head, card)
+    html = (head(title, desc, canonical, theme, icon, jsonld, extra_head, card, image)
             + header(current)
             + '\n<main id="main">\n' + body + "\n</main>\n"
             + footer() + REVEAL_JS + "\n</body>\n</html>\n")
@@ -289,69 +392,153 @@ def page(path, title, desc, body, current="", theme="", icon="/assets/owl.svg", 
     print(f"  {path:32s} {len(html):>6,} bytes")
 
 
-def app_card(app):
-    store_note = status_pill(app)
-    pills = ""
+# ---------------------------------------------------------------- an app's pictures
+
+# How wide a slide is drawn, for the browser to pick a file by: (in a gallery, on a home-page card).
+SHOT_SIZES = {
+    False: ("(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px", "(min-width: 860px) 170px, 30vw"),
+    True:  ("(min-width: 1180px) 752px, 64vw", "(min-width: 860px) 420px, 76vw"),
+}
+SHOT_WIDTHS = {False: (400, 720), True: (800, 1600)}     # the two files of a slide, as shots.py makes them
+
+
+def shot(app, n, home=False):
+    """Slide `n` of the app's listing (from 1): one picture, never part of a joined strip. On a home
+    page card it is decoration beside the app's name, so it has no alt text there."""
+    s = app["shots"]
+    wide = bool(s.get("wide"))
+    small, big = SHOT_WIDTHS[wide]
+    w, h = s["size"]
+    base = f"/assets/shots/{app['key']}/en/{n}"
+    langs = " ".join(lang for lang, count in s.get("langs", {}).items() if n <= count)
+    return (f'<img src="{base}-{big}.webp" srcset="{base}-{small}.webp {small}w, {base}-{big}.webp {big}w" '
+            f'sizes="{SHOT_SIZES[wide][home]}" width="{w}" height="{h}" '
+            f'alt="{"" if home else s["alts"][n - 1]}" loading="lazy" decoding="async"'
+            + (f' data-langs="{langs}"' if langs else "") + ">")
+
+
+CHEVRON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" '
+           'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{}"/></svg>')
+
+
+def gallery(app):
+    """The app's listing: every slide its own picture, side by side with a gap, in a strip that scrolls
+    sideways. It reads and scrolls without the script; the arrows are the script's."""
+    s = app["shots"]
+    slides = "".join(f"\n    <li>{shot(app, n)}</li>" for n in range(1, len(s["alts"]) + 1))
     return f"""
-      <a class="card {app['theme']} reveal" href="/{app['slug']}">
-        <div class="card-top">
-          <img class="icon" src="{app['icon']}" alt="" width="64" height="64" loading="lazy">
-          <div>
-            <h3>{app['name']}</h3>
-            <p class="card-sub">{app['sub']} &middot; {app['pills'][0]}</p>
+<section class="gallery {app['theme']}" aria-label="Screenshots of {app['short']}">
+  <ul class="shots{' wide' if s.get('wide') else ''}" tabindex="0">{slides}
+  </ul>
+  <button class="gal-btn gal-prev" type="button" aria-label="Earlier screenshots" disabled>{CHEVRON.format("M15 5l-7 7 7 7")}</button>
+  <button class="gal-btn gal-next" type="button" aria-label="More screenshots">{CHEVRON.format("M9 5l7 7-7 7")}</button>
+</section>"""
+
+
+def store_badge(app, lazy=True):
+    """Apple's badge for the app's store, linked to its listing; or, for an app not out yet, a word."""
+    if not app["store"]:
+        return '<span class="btn" aria-disabled="true">Coming soon to the App Store</span>'
+    return (f'<a class="store-badge" href="{app["store"]}" rel="noopener">'
+            f'{store_badge_picture(app["badge"], lazy)}</a>')
+
+
+def store_name(app):
+    return "Mac App Store" if app["badge"] == "mac" else "App Store"
+
+
+def show_card(app):
+    """An app on the home page: what it is, beside three of its listing's slides. The whole card is one
+    link to the app's page (the heading's), with the App Store's link above it."""
+    s = app["shots"]
+    art = "".join(shot(app, n, home=True) for n in s["pick"])
+    new = '<span class="tag-new">New</span>' if app.get("new") else ""
+    store = (f'\n            <a class="link-out" href="{app["store"]}" rel="noopener">{store_name(app)}</a>'
+             if app["store"] else "")
+    return f"""
+      <article class="show {app['theme']} reveal">
+        <div class="show-text">
+          <img class="app-icon" src="{app['icon']}" alt="" width="76" height="76">
+          <p class="show-meta">{app['platforms']}{new}</p>
+          <h3><a href="/{app['slug']}">{app['name']}</a></h3>
+          <p>{app['blurb']}</p>
+          <div class="show-actions">
+            <span class="btn btn-primary btn-sm" aria-hidden="true">Learn more</span>{store}
           </div>
         </div>
-        <p class="desc">{app['desc']}</p>
-        <div class="card-foot">
-          {store_note}{pills}
-          <span class="more" aria-hidden="true">View &rarr;</span>
+        <div class="show-art{' wide' if s.get('wide') else ''}" aria-hidden="true">{art}</div>
+      </article>"""
+
+
+def mini_card(app):
+    return f"""
+      <a class="card {app['theme']}" href="/{app['slug']}">
+        <div class="card-top">
+          <img class="icon" src="{app['icon']}" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>{app['short']}</h3>
+            <p class="card-sub">{app['sub']}</p>
+          </div>
         </div>
       </a>"""
 
 
-def app_head(app, extra_pills=()):
-    if app["store"]:
-        cta = (f'<a class="btn btn-primary" href="{app["store"]}" rel="noopener">'
-               "Download on the App Store</a>")
-    else:
-        cta = '<span class="btn" aria-disabled="true">Coming soon to the App Store</span>'
-    pills = "".join(f'<span class="pill">{p}</span>' for p in extra_pills)
+def app_top(app, pills=()):
+    """The top of an app's page: its icon, name and store badge, then its listing's slides."""
+    pills = "".join(f"<li class=\"pill\">{p}</li>" for p in pills)
     return f"""
-  <div class="app-head">
-    <img src="{app['icon']}" alt="{app['short']} app icon" width="116" height="116">
-    <div>
-      <h1>{app['name']}</h1>
-      <p class="tagline">{app['tagline']}</p>
-      <div class="pills">{status_pill(app)}{pills}</div>
+<section class="app-hero {app['theme']}">
+  <div class="wrap">
+    <div class="app-head">
+      <img class="app-icon" src="{app['icon']}" alt="{app['short']} app icon" width="128" height="128">
+      <div>
+        <h1>{app['name']}</h1>
+        <p class="tagline">{app['tagline']}</p>
+        <ul class="pills">{pills}</ul>
+      </div>
+    </div>
+    <div class="hero-actions">
+      {store_badge(app, lazy=False)}
+      <a class="btn btn-ghost" href="{app.get('support', '/support.html')}">Support</a>
     </div>
   </div>
-
-  <div class="hero-actions">{cta}
-    <a class="btn btn-ghost" href="{app.get('support', '/support.html')}">Support</a>
-  </div>"""
+</section>
+{gallery(app)}"""
 
 
-PANO = {
-    "hexchess":  (2307, 1000),
-    "politica":  (2773, 1000),
-    "cardgames": (2773, 1000),
-    "poker":     (2311, 1000),
-    "prism":     (4800, 1000),
-}
-
-
-def pano(key, alt):
-    w, h = PANO[key]
+def app_bottom(app, line):
+    """The foot of an app's page: the store badge once more, and the studio's other apps."""
+    others = "".join(mini_card(o) for o in APPS if o is not app)
     return f"""
-<div class="pano" role="group" aria-label="{alt}">
-  <img src="/assets/pano/{key}.jpg" alt="{alt}" width="{w}" height="{h}" fetchpriority="high">
-</div>
-<p class="pano-hint"><span>Scroll sideways for the rest &rarr;</span></p>"""
+<section class="section-sm {app['theme']}" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-box">
+      <img class="app-icon" src="{app['icon']}" alt="" width="84" height="84" loading="lazy">
+      <div>
+        <h2>Get {app['short']}</h2>
+        <p>{line}</p>
+      </div>
+      {store_badge(app)}
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <h2>More from Owl Orchard</h2>
+    <div class="appgrid more-apps">{others}
+    </div>
+  </div>
+</section>
+"""
 
 
 def features(items, reveal=True):
+    """A grid of short points: three across, or two where the count does not divide by three, so that
+    no row is left with a single one."""
     lis = "".join(f"\n    <li>\n      <h3>{t}</h3>\n      <p>{d}</p>\n    </li>" for t, d in items)
-    return f'\n  <ul class="features{" reveal" if reveal else ""}">{lis}\n  </ul>'
+    two = "" if len(items) % 3 == 0 else " two"
+    return f'\n  <ul class="features{two}{" reveal" if reveal else ""}">{lis}\n  </ul>'
 
 
 def deftable(rows):
@@ -363,10 +550,11 @@ def app_jsonld(app):
     d = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": app["name"].replace("&mdash;", "—"),
+        "name": app["name"],
         "applicationCategory": app["category"],
         "operatingSystem": app["os"],
         "url": f"{SITE}/{app['slug']}",
+        "image": f"{SITE}/assets/og/{app['key']}.jpg",
         "author": {"@type": "Organization", "name": "Owl Orchard LLC"},
         "publisher": {"@type": "Organization", "name": "Owl Orchard LLC"},
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -379,69 +567,50 @@ def app_jsonld(app):
 # ================================================================== home
 
 def build_home():
-    cards = "".join(app_card(a) for a in APPS)
+    dock = "".join(
+        f'\n      <li><a href="/{a["slug"]}"><img src="{a["icon"]}" alt="" width="80" height="80">'
+        f'<span>{a["short"]}</span></a></li>' for a in APPS)
+    cards = "".join(show_card(a) for a in APPS)
     body = f"""
-<section class="hero">
+<section class="hero-home">
   <div class="wrap">
-    <div class="prose">
-      <span class="eyebrow">Independent studio &middot; Oregon, USA</span>
-      <h1>Organic experiences native to iOS</h1>
-      <p class="lede">Owl Orchard is an independent software studio in Oregon, building
-      apps for iPhone, iPad, and Mac. Four so far: Hexagonal Chess, Card Games that
-      iMessage, a U.S. Congress representative tracker, and a music visualizer for macOS.</p>
-      <p>100% free to play. Profits come from optional in-app purchases, and the only ads,
-      in Pocket Poker, play when you choose to watch one.</p>
+    <span class="eyebrow">Independent app studio</span>
+    <h1>Homegrown apps and games for iPhone, iPad and Mac.</h1>
+    <p class="lede">Owl Orchard makes native software for Apple platforms: card games played in
+    Messages, hexagonal chess, a music visualizer for the Mac, a Congress tracker, and poker.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#apps">Explore the apps</a>
+      <a class="btn btn-ghost" href="/about.html">About the studio</a>
+    </div>
+    <ul class="dock" aria-label="The apps">{dock}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="apps" style="padding-top:clamp(24px,4vw,44px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The apps</h2>
+      <p>All five are on the App Store now.</p>
+    </div>
+    <div class="showlist">{cards}
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Questions, bugs, ideas?</h2>
+        <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. Every message is read, and answered by
+        the person who built the app.</p>
+      </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#apps">See the apps</a>
-        <a class="btn btn-ghost" href="/about.html">About the studio</a>
+        <a class="btn btn-primary" href="mailto:{EMAIL}">Email support</a>
+        <a class="btn btn-ghost" href="/support.html">Support &amp; FAQ</a>
       </div>
     </div>
-
-    <dl class="stats">
-      <div class="stat"><dt>Apps</dt><dd>5</dd></div>
-      <div class="stat"><dt>Platforms</dt><dd>iOS &middot; iPadOS &middot; macOS</dd></div>
-      <div class="stat"><dt>Localized into</dt><dd>25 languages</dd></div>
-      <div class="stat"><dt>Price</dt><dd>Free</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="section" id="apps">
-  <div class="wrap">
-    <div class="prose" style="margin-bottom:34px">
-      <h2>The apps</h2>
-      <p>Four on the App Store today with the fifth on its way.</p>
-    </div>
-    <div class="appgrid">{cards}
-    </div>
-  </div>
-</section>
-
-<section class="section band">
-  <div class="wrap">
-    <div class="prose" style="margin-bottom:8px">
-      <h2>How the work gets done</h2>
-      <p>Four things hold across every project:</p>
-    </div>
-{features([
-  ("Native, all the way down",
-   "Swift and SwiftUI against Apple&rsquo;s own frameworks &mdash; SpriteKit, MapKit, "
-   "WidgetKit, StoreKit, Metal. No web views wrapped in an app shell, and no "
-   "cross-platform runtime standing between you and the hardware."),
-  ("Free, and honest about it",
-   "Every app is free to download and free to play, with no subscription and no feature held "
-   "hostage, and none carries an analytics SDK. The only ads are Pocket Poker&rsquo;s, and they "
-   "play only when you choose to watch one for chips. What is for sale is optional: card backs, "
-   "and Pocket Poker&rsquo;s chip packs."),
-  ("Built to be accessible",
-   "VoiceOver and Voice Control reach individual cards and board tiles, not just top-level "
-   "buttons. Dynamic Type, Reduce Motion and other accessibility features are honored "
-   "throughout."),
-  ("Privacy is the architecture of choice",
-   "Politica resolves your location on device and never transmits it. Hex Chess only asks "
-   "for an account if you want a ranked online game. Nothing is sold, and nothing tracks you "
-   "without asking first."),
-])}
   </div>
 </section>
 """
@@ -451,73 +620,66 @@ def build_home():
         "name": "Owl Orchard LLC",
         "alternateName": "Owl Orchard",
         "url": SITE,
+        "logo": f"{SITE}/assets/owl-192.png",
         "email": EMAIL,
         "address": {"@type": "PostalAddress", "addressRegion": "OR", "addressCountry": "US"},
-        "sameAs": [GH],
+        "sameAs": [GH, DEVELOPER],
     }
-    page("index.html", "Owl Orchard — native apps for Apple platforms",
-         "Owl Orchard is an independent software studio in Oregon. "
-         "Hex Chess, Politica, Prism, and card games for iMessage — all free, all native, none tracking you.",
+    page("index.html", "Owl Orchard — apps and games for iPhone, iPad and Mac",
+         "Owl Orchard is an independent studio making native apps for Apple platforms: Card Games for "
+         "iMessage, Hex Chess, Prism, Politica, and Pocket Poker.",
          body, current="/#apps", jsonld=ld)
 
 
 # ================================================================== app pages
 
+# Hex Chess's page describes 2.0, as its listing's slides, its support page and its privacy policy do.
 def build_hexchess():
     a = BY["hexchess"]
-    body = f"""
-<section class="hero {a['theme']}">
-  <div class="wrap">
-{app_head(a, ["iOS 17+", "Free", "Game Center"])}
-  </div>
-</section>
+    body = f"""{app_top(a, ["iPhone, iPad &amp; Mac", "Free", "Game Center"])}
 
-<section class="section-sm {a['theme']}" style="padding-bottom:0">
-{pano("hexchess", "Hex Chess: the main menu, the hexagonal board mid-game, achievements, online play with friends, and a game running inside an iMessage thread")}
-</section>
-
-<section class="section {a['theme']}" style="padding-top:0">
+<section class="section {a['theme']}" style="padding-top:clamp(20px,3vw,36px)">
   <div class="wrap">
     <div class="prose">
       <p class="lede">Hexagonal chess was invented in 1936 by the Polish engineer W&#322;adys&#322;aw
       Gli&#324;ski. It keeps every piece you already know and puts them on a board of 91 hexagons,
-      where a bishop has three colours to work with, a pawn captures diagonally into a
-      different geometry, and none of your memorized openings survive contact.</p>
+      where a bishop has three colours to work with, a rook moves in six directions, and none of
+      your memorized openings survive contact.</p>
 
-      <p>Hex Chess is as easy to learn as ordinary chess and levels the
-      board between a grandmaster and a beginner, because on ninety-one hexes nobody has
-      twenty years of pattern recognition to fall back on.</p>
+      <p>Hex Chess is as easy to learn as ordinary chess, and it levels the board between a
+      grandmaster and a beginner: on ninety-one hexes nobody has twenty years of pattern
+      recognition to fall back on.</p>
     </div>
 {features([
   ("Play the computer",
-   "A CPU opponent for practice, on a board where the usual heuristics do not transfer. "
-   "Good for learning how the pieces behave before challenging a friend."),
-  ("Pass and play",
-   "Hand the device back and forth for a game across one table &mdash; no account, no "
-   "connection, no setup. Perfect for road trips."),
-  ("Ranked online matches",
-   "Send a friend a game code and play over the network, with an Elo rating and a global "
-   "leaderboard tracking where you land."),
-  ("Game Center achievements",
-   "Achievements and progress tracked through Apple&rsquo;s Game Center, viewable "
-   "from the main menu."),
-  ("Live Activities",
-   "An active game can surface on the Lock Screen and in the Dynamic Island, so you know "
-   "when it is your move without opening the app."),
-  ("Twenty-five languages",
-   "Hex Chess ships localized in twenty-five languages so you can play opponents from "
-   "around the world."),
+   "Four difficulties, from Easy to Brutal, as White or as Black. Take a move back whenever you "
+   "like, and step through the game afterwards."),
+  ("Rated online games",
+   "Find a random opponent or host a game of your own. Signed in to Game Center, your games count "
+   "toward an Elo rating and a place on the global leaderboard."),
+  ("A new puzzle every day",
+   "One checkmate to find each day, in two moves or three, with hints when you want them and a "
+   "streak to keep."),
+  ("Friends, however they are near",
+   "Send a game code or an invite link, play over Bluetooth with no internet, sit down together "
+   "on a FaceTime call with SharePlay, or trade moves in iMessage at your own pace."),
+  ("Learn in minutes",
+   "Every piece explained on a board you can try it on, so the rook&rsquo;s six directions and the "
+   "third bishop make sense before your first game."),
+  ("Pass &amp; Play",
+   "Hand one device back and forth for a game across a table: no account, no connection, no "
+   "setup."),
 ])}
 
     <div class="prose">
       <h2>Details</h2>
 {deftable([
-  ("Platforms", "iPhone and iPad, iOS 17.0 or later"),
-  ("Price", "Free"),
+  ("Platforms", "iPhone, iPad and Mac"),
+  ("Price", "Free, with no ads and no purchases"),
   ("Category", "Board &middot; Strategy"),
-  ("Languages", "25"),
-  ("Accounts", "Optional &mdash; sign in with Apple, Google, or email only if you want "
-               "online play, achievements, and the leaderboard"),
+  ("Languages", "35"),
+  ("Accounts", "None to create. Sign in to Game Center for a rating, the leaderboard and "
+               "achievements, or play as a guest"),
   ("Source", f'<a href="{GH}/Chexx" rel="noopener">github.com/SawyerChristensen/Chexx</a>'),
 ])}
 
@@ -529,9 +691,9 @@ def build_hexchess():
     </div>
   </div>
 </section>
-"""
+{app_bottom(a, "Free on the App Store, for iPhone, iPad and Mac.")}"""
     page(a["slug"], f"Hex Chess — Owl Orchard", a["meta_desc"], body,
-         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a))
+         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a), image=f"/assets/og/{a['key']}.jpg")
 
 
 # A Hex Chess game's invite link, https://owlorchard.com/hexchess/join/ABCDEF: what the app's Share Code
@@ -557,11 +719,11 @@ STORE_BADGES = {
 }
 
 
-def store_badge_picture(kind):
+def store_badge_picture(kind, lazy=True):
     badge, alt, width = STORE_BADGES[kind][:3]
     return (f'<picture><source srcset="{APPLE_BADGES}{badge}/white/en-us" media="(prefers-color-scheme: dark)">'
-            f'<img src="{APPLE_BADGES}{badge}/black/en-us" alt="{alt}" width="{width}" height="56" '
-            f'loading="lazy"></picture>')
+            f'<img src="{APPLE_BADGES}{badge}/black/en-us" alt="{alt}" width="{width}" height="56"'
+            f'{' loading="lazy"' if lazy else ""}></picture>')
 
 
 def store_badges(store):
@@ -791,7 +953,7 @@ def build_hexchess_invite():
     page("hexchess/invite.html", "Join my game of Hex Chess!",
          "A game of Hex Chess is waiting for you. Tap to join it in the app.", body,
          theme=a["theme"] + " invite-page", icon=a["icon"], extra_head=extra, has_address=False,
-         card="summary_large_image")
+         card="summary_large_image", image=None)
 
 
 # Hex Chess's support page, owlorchard.com/hexchess/support: its App Store Support URL from 2.0, in
@@ -811,7 +973,7 @@ def build_hexchess_support():
       <div class="hero-actions">
         <a class="btn btn-primary" href="mailto:{EMAIL}">Email support</a>
       </div>
-      <p class="small"><a href="/{a['slug']}">Back to {a['short']}</a> &middot;
+      <p class="small hero-links"><a href="/{a['slug']}">Back to {a['short']}</a> &middot;
       <a href="{a['privacy']}">Privacy policy</a></p>
     </div>
   </div>
@@ -930,23 +1092,14 @@ def build_hexchess_support():
 
 def build_politica():
     a = BY["politica"]
-    body = f"""
-<section class="hero {a['theme']}">
-  <div class="wrap">
-{app_head(a, ["iOS 18+", "Free", "No account"])}
-  </div>
-</section>
+    body = f"""{app_top(a, ["iPhone &amp; iPad", "Free", "No account"])}
 
-<section class="section-sm {a['theme']}" style="padding-bottom:0">
-{pano("politica", "Politica: the recent bills feed, bill detail with roll-call votes, representative profiles, campaign funders, and the interactive congressional district map")}
-</section>
-
-<section class="section {a['theme']}" style="padding-top:0">
+<section class="section {a['theme']}" style="padding-top:clamp(20px,3vw,36px)">
   <div class="wrap">
     <div class="prose">
-      <p class="lede">Congress publishes almost everything it does. 
-      The problem is that the record is scattered across half a dozen
-      government systems, none of which were built to be read on a phone.</p>
+      <p class="lede">Congress publishes almost everything it does. The problem is that the record
+      is scattered across half a dozen government systems, none of which were built to be read on
+      a phone.</p>
 
       <p>Politica pulls those sources into one app: who represents you, what they voted on,
       what they sponsored, who funds them, what they trade, and where the bill you care about
@@ -1016,25 +1169,16 @@ def build_politica():
     </div>
   </div>
 </section>
-"""
+{app_bottom(a, "Free on the App Store, for iPhone and iPad.")}"""
     page(a["slug"], "Politica: Congress Tracker — Owl Orchard", a["meta_desc"], body,
-         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a))
+         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a), image=f"/assets/og/{a['key']}.jpg")
 
 
 def build_prism():
     a = BY["prism"]
-    body = f"""
-<section class="hero {a['theme']}">
-  <div class="wrap">
-{app_head(a, ["macOS 26+", "Free", "Apple Silicon"])}
-  </div>
-</section>
+    body = f"""{app_top(a, ["Mac", "Free", "Apple Silicon"])}
 
-<section class="section-sm {a['theme']}" style="padding-bottom:0">
-{pano("prism", "Prism: Milkdrop presets rendering full screen on a Mac, with beat-synced album art composited over the visuals")}
-</section>
-
-<section class="section {a['theme']}" style="padding-top:0">
+<section class="section {a['theme']}" style="padding-top:clamp(20px,3vw,36px)">
   <div class="wrap">
     <div class="prose">
       <p class="lede">Point Prism at any audio playing on your Mac &mdash; Spotify, Apple Music, a
@@ -1050,7 +1194,7 @@ def build_prism():
   ("Whatever is playing",
    "System audio is captured through Core Audio process taps, so Prism visualizes any app "
    "on the Mac rather than only the one music player it knows about."),
-  ("2,500+ real presets",
+  ("7,500+ real presets",
    "A curated, frame-rate-benchmarked library ships in the app, and any folder of .milk "
    "files can be pointed at instead. NestDrop favourites lists are read if your pack has one."),
   ("Album art that moves",
@@ -1095,25 +1239,16 @@ def build_prism():
     </div>
   </div>
 </section>
-"""
+{app_bottom(a, "Free on the Mac App Store, for Macs with Apple silicon.")}"""
     page(a["slug"], "Prism — Music Visualizer for macOS — Owl Orchard", a["meta_desc"], body,
-         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a))
+         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a), image=f"/assets/og/{a['key']}.jpg")
 
 
 def build_cardgames():
     a = BY["cardgames"]
-    body = f"""
-<section class="hero {a['theme']}">
-  <div class="wrap">
-{app_head(a, ["iOS 17+", "Free", "No account"])}
-  </div>
-</section>
+    body = f"""{app_top(a, ["iPhone &amp; iPad", "Free", "No account"])}
 
-<section class="section-sm {a['theme']}" style="padding-bottom:0">
-{pano("cardgames", "Card Games for iMessage: Gin Rummy, Crazy 8s, and Golf played inside a text thread, with customizable card backs and group chat games")}
-</section>
-
-<section class="section {a['theme']}" style="padding-top:0">
+<section class="section {a['theme']}" style="padding-top:clamp(20px,3vw,36px)">
   <div class="wrap">
     <div class="prose">
       <p class="lede">Three classic card games that live inside your text threads. Start one in
@@ -1131,7 +1266,7 @@ def build_cardgames():
    "in one-on-one ten-card hands. Build your runs and sets and knock when you are ready."),
   ("Crazy 8s",
    "Shed your hand first. 8s are wild, 2s make the next player draw two, Queens skip, and "
-   "Aces reverse the direction of play."),
+   "Aces reverse the direction of play. Or deal it as Mau-Mau, Irish Switch or Pesten."),
   ("Golf",
    "Six cards in a grid, and the lowest score wins. Flip, swap, and decide how long to keep "
    "looking before you commit."),
@@ -1140,12 +1275,12 @@ def build_cardgames():
     <div class="prose">
       <h2>What it costs</h2>
       <p>All three games are free and there is no advertising anywhere in the app. The only
-      in-app purchases are deck designs bought once through Apple&rsquo;s
-      own purchase system. A card back bought here also unlocks in Pocket Poker, and the
+      in-app purchases are card backs and full deck designs, bought once through Apple&rsquo;s
+      own purchase system. A design bought here also unlocks in Pocket Poker, and the
       other way round.</p>
 
       <h2>Accessibility and languages</h2>
-      <p>The app ships fully localized in 18 languages and follows your device language
+      <p>The app ships fully localized in 21 languages and follows your device language
       automatically. It is built to Apple&rsquo;s accessibility standards: VoiceOver and Voice Control
       reach individual cards and game elements, Dynamic Type is supported throughout, and
       animations are reduced when Reduce Motion is on.</p>
@@ -1154,8 +1289,8 @@ def build_cardgames():
 {deftable([
   ("Platforms", "iPhone and iPad, iOS 17.0 or later"),
   ("Type", "Standalone iMessage app &mdash; no separate app to open"),
-  ("Price", "Free, with optional cosmetic card backs"),
-  ("Languages", "18"),
+  ("Price", "Free, with optional card backs and decks"),
+  ("Languages", "21"),
   ("Source", f'<a href="{GH}/DeckedOut" rel="noopener">github.com/SawyerChristensen/DeckedOut</a>'),
 ])}
 
@@ -1166,40 +1301,30 @@ def build_cardgames():
     </div>
   </div>
 </section>
-"""
+{app_bottom(a, "Free on the App Store, for Messages on iPhone and iPad.")}"""
     page(a["slug"], "Card Games for iMessage — Owl Orchard", a["meta_desc"], body,
-         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a))
+         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a), image=f"/assets/og/{a['key']}.jpg")
 
 
 def build_poker():
     a = BY["poker"]
-    body = f"""
-<section class="hero {a['theme']}">
-  <div class="wrap">
-{app_head(a, ["iOS 26+", "Free", "No rake", "No real money"])}
-  </div>
-</section>
+    body = f"""{app_top(a, ["iPhone &amp; iPad", "Free", "No real money", "17+"])}
 
-<section class="section-sm {a['theme']}" style="padding-bottom:0">
-{pano("poker", "Pocket Poker: Texas Hold&rsquo;Em, Omaha, and 7 Card Stud dealt into a text thread, with chips, betting rounds, and group chat tables")}
-</section>
-
-<section class="section {a['theme']}" style="padding-top:0">
+<section class="section {a['theme']}" style="padding-top:clamp(20px,3vw,36px)">
   <div class="wrap">
     <div class="prose">
-      <p class="lede">Three poker games, played two ways: at fast online tables against real
-      players, or dealt into the conversations you are already having, where everyone plays at
-      their own pace.</p>
+      <p class="lede">Three poker games, played wherever your friends are: at fast online tables,
+      at a private table of your own, or dealt into the conversations you are already having.</p>
 
-      <p>Sit down in one tap and you are in the next hand; fold, and you are dealt straight into
-      another. Ten leagues run from The Garage to Mount Olympus, the blinds climbing as you go.
-      Between hands, the dealer teaches: the rules of every game, the ideas behind good play,
-      and an AI trainer that deals you real spots and gives its verdict on each decision.</p>
+      <p>Sit down in one tap and you are in the next hand; fold, and you can move straight to a
+      new table. Ten leagues run from the low stakes of The Garage to the high-roller tables of
+      The Space Hotel and beyond, each its own place: an animated scene, a felt, a dealer dressed
+      for the room, and a soundtrack to match.</p>
 
       <h2>The games</h2>
     </div>
 {features([
-  ("Texas Hold&rsquo;Em",
+  ("Texas Hold&rsquo;em",
    "Two hole cards each and five community cards shared across the flop, turn, and river, "
    "with a betting round at every street."),
   ("Omaha",
@@ -1215,22 +1340,43 @@ def build_poker():
     </div>
 {features([
   ("Quick Play",
-   "Fast-fold tables online. Buy in from your chips, play as long as you like, and leave "
-   "whenever you want. Step away and your seat waits a minute for you."),
+   "One tap deals you into a fast online table of up to six. Fold, and you can move straight "
+   "to a new table instead of waiting out the hand."),
+  ("Host &amp; Join",
+   "Open a private table for up to nine players and invite your friends with a six-character code or a "
+   "link. Everyone sits down with a full stack on the house, so private games never touch your "
+   "chips."),
   ("In Messages",
    "Deal a hand into a conversation and play it turn by turn, one on one or with the whole "
    "group. A game can take an afternoon or a week."),
-  ("Learn",
-   "The rules of each game, the concepts behind good play, and a free AI trainer that "
-   "puts you in real spots and tells you how it would play them."),
+  ("On a FaceTime call",
+   "With SharePlay, everyone on the call sits down at one table."),
 ])}
 
     <div class="prose">
+      <h2>Learn as you play</h2>
+    </div>
+{features([
+  ("Rules",
+   "Every game explained a page at a time, with the hand rankings."),
+  ("Concepts",
+   "Twenty-four short lessons on position, pot odds, outs, bet sizing, bluffing and more."),
+  ("Puzzles",
+   "Endless hands, each with one best play, and the dealer explains why."),
+  ("Review",
+   "The hands you misplayed, dealt back to you costliest first, so you can see the better play."),
+])}
+
+    <div class="prose">
+      <h2>Stats and trophies</h2>
+      <p>Track your VPIP, PFR, showdown wins and more, and find out whether you play like a Pro,
+      a Maniac, a Rock or a Fish. There are 51 Game Center achievements to earn and a Chips Won
+      leaderboard to climb.</p>
+
       <h2>Chips</h2>
-      <p>Everyone starts with 10,000 chips, and a stack that runs low refills itself, a chip at
-      a time, back up to 10,000. For more, win them, watch a short ad (1,000 chips, up to five a
-      day), or pick up a chip pack. There is no rake: every chip in a pot goes to the players
-      who win it.</p>
+      <p>Everyone starts with 10,000 chips, and a stack that runs low refills itself, back up
+      to 10,000. For more, win them, collect your daily chips, watch a short ad, or pick up a chip
+      pack. There is no rake: every chip in a pot goes to the players who win it.</p>
 
       <h2>No real money, ever</h2>
       <p>Pocket Poker is a simulated card game. Chips can be bought, but they are for play only:
@@ -1240,41 +1386,32 @@ def build_poker():
 
       <h2>What it costs</h2>
       <p>Every game is free. Chip packs and deck designs are optional, bought once through
-      Apple&rsquo;s own purchase system, and designs can be bought with chips too. A design bought
-      here also unlocks in Card Games for iMessage.</p>
-
-      <h2>Languages</h2>
-      <p>Fully localized in more than 20 languages, following your device language
-      automatically.</p>
+      Apple&rsquo;s own purchase system, and designs can be won by playing or bought with chips too.
+      A design bought here also unlocks in Card Games for iMessage.</p>
 
       <h2>Details</h2>
 {deftable([
   ("Platforms", "iPhone and iPad, iOS 26.0 or later"),
   ("Includes", "An iMessage app, for games inside your conversations"),
-  ("Online play", "Sign in with Game Center &mdash; no separate account"),
+  ("Accounts", "None needed. Play as a guest from the first tap, or sign in to Game Center for "
+               "your name and photo at the table, achievements, and the leaderboard"),
   ("Price", "Free, with optional chip packs and card backs"),
-  ("Languages", "20+"),
-  ("Status", "Finished and on its way to the App Store"),
+  ("Languages", "26"),
+  ("Age rating", "17+"),
 ])}
-
-      <div class="callout">
-        <p><strong>Not on the App Store yet.</strong> Pocket Poker is complete and going through
-        review. This page will get a download button the moment it is live &mdash; in the
-        meantime, <a href="{a['support']}">get in touch</a> if you have questions.</p>
-      </div>
 
       <h2>Privacy</h2>
       <p>Online play and the Chip Bank keep your chips on Owl Orchard&rsquo;s server, under your
-      Game Center sign-in. Ads come from Google AdMob and play only when you choose to watch one.
-      They are personalized only if you allow it, which the app asks the first time you tap to
-      watch one. Read the
+      Game Center sign-in or a guest account. Ads come from Google AdMob and play only when you
+      choose to watch one. They are personalized only if you allow it, which the app asks the
+      first time you tap to watch one. Read the
       <a href="{a['privacy']}">full privacy policy</a>.</p>
     </div>
   </div>
 </section>
-"""
+{app_bottom(a, "Free on the App Store, for iPhone and iPad.")}"""
     page(a["slug"], "Pocket Poker — Owl Orchard", a["meta_desc"], body,
-         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a))
+         theme=a["theme"], icon=a["icon"], jsonld=app_jsonld(a), image=f"/assets/og/{a['key']}.jpg")
 
 
 def build_pocketpoker_support():
@@ -1291,7 +1428,7 @@ def build_pocketpoker_support():
       <div class="hero-actions">
         <a class="btn btn-primary" href="mailto:{EMAIL}">Email support</a>
       </div>
-      <p class="small"><a href="/{a['slug']}">Back to {a['short']}</a> &middot;
+      <p class="small hero-links"><a href="/{a['slug']}">Back to {a['short']}</a> &middot;
       <a href="{a['privacy']}">Privacy policy</a></p>
     </div>
   </div>
@@ -1391,13 +1528,16 @@ def build_pocketpoker_support():
 # ================================================================== about
 
 def build_about():
+    apps = ", ".join(f'<a href="/{a["slug"]}">{a["short"]}</a>' for a in APPS[:-1])
+    apps += f', and <a href="/{APPS[-1]["slug"]}">{APPS[-1]["short"]}</a>'
     body = f"""
 <section class="hero">
   <div class="wrap">
     <div class="prose">
       <span class="eyebrow">About</span>
-      <h1>Homegrown in Oregon.</h1>
-      <p class="lede">Owl Orchard builds native applications for iPhone, iPad, and Mac.</p>
+      <h1>An independent studio, small on purpose.</h1>
+      <p class="lede">Owl Orchard builds native apps and games for iPhone, iPad, and Mac, written
+      in Swift and SwiftUI.</p>
     </div>
   </div>
 </section>
@@ -1405,38 +1545,40 @@ def build_about():
 <section class="section" style="padding-top:clamp(36px,5vw,52px)">
   <div class="wrap">
     <div class="prose">
-      <h2>Small on purpose</h2>
-      <p>Owl Orchard is independent, with no investors and no growth target. Nobody here making the case for an
-      analytics SDK, nobody who needs a retention metric to move, and no reason for any of
-      these apps to want anything from you beyond the time you choose to spend in them. Card
-      Games for iMessage ships with no networking code whatsoever. The other four are specific,
-      in writing, about the things that leave your device.</p>
+      <h2>How it works here</h2>
+      <p>Owl Orchard is independent, with no investors and no growth target to hit. The apps are
+      free to download, none carries third-party analytics, and each one&rsquo;s privacy policy says,
+      specifically, what leaves your device. Card Games for iMessage ships with no networking code
+      whatsoever.</p>
 
-      <h2>Where it is</h2>
-      <p>The studio is registered and run in Oregon, United States. Support email is answered
-      from here, usually within a day or two.</p>
+      <h2>Who is behind it</h2>
+      <p>Owl Orchard was founded by Sawyer Christensen, an independent iOS developer based in
+      Berlin, who designs, builds, and supports every app here. Much of the code is public on
+      <a href="{GH}" rel="noopener">GitHub</a>, and all of the apps are on the
+      <a href="{DEVELOPER}" rel="noopener">App Store</a>.</p>
+
+      <h2>Get in touch</h2>
+      <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a> about any of the apps. Every message is
+      read, usually within a day or two.</p>
 
       <h2>The details</h2>
 {deftable([
-  ("Studio", "Owl Orchard LLC &mdash; Oregon, United States"),
+  ("Company", "Owl Orchard LLC, registered in Oregon, United States"),
   ("Platforms", "iOS, iPadOS, macOS"),
-  ("Apps", '<a href="/hex-chess.html">Hex Chess</a>, <a href="/politica.html">Politica</a>, '
-           '<a href="/prism.html">Prism</a>, '
-           '<a href="/card-games-for-imessage.html">Card Games for iMessage</a>, and '
-           '<a href="/pocketpoker.html">Pocket Poker</a>'),
+  ("Apps", apps),
   ("Contact", f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
 ])}
 
       <div class="hero-actions" style="margin-top:34px">
         <a class="btn btn-primary" href="/#apps">See the apps</a>
-        <a class="btn btn-ghost" href="/support.html">Get in touch</a>
+        <a class="btn btn-ghost" href="/support.html">Support</a>
       </div>
     </div>
   </div>
 </section>
 """
     page("about.html", "About — Owl Orchard",
-         "Owl Orchard LLC is an independent software studio in Oregon building native Swift "
+         "Owl Orchard LLC is an independent software studio building native Swift "
          "apps for iPhone, iPad, and Mac.", body, current="/about.html")
 
 
@@ -1448,6 +1590,7 @@ def build_support():
   <div class="wrap">
     <div class="prose">
       <span class="eyebrow">Support</span>
+      <h1>How can we help?</h1>
       <p class="lede">Write to <a href="mailto:{EMAIL}">{EMAIL}</a> about any of the five apps.
       Owl Orchard is a small studio, so give it a day or two &mdash; but every message is read, and
       answered by someone who worked on the app you are writing about.</p>
@@ -2159,13 +2302,13 @@ def build_privacy_index():
           <span class="more" aria-hidden="true">Read &rarr;</span>
         </div>
       </a>""" for a, s in [
+        (BY["cardgames"],"Nothing collected. The app contains no networking code at all."),
         (BY["hexchess"], "Games against the CPU stay on your device. Online play keeps your "
                          "name, photo, flag, rating, and games on our server."),
-        (BY["politica"], "Nothing collected. Location is resolved on device and never "
-                         "transmitted."),
         (BY["prism"],    "Nothing collected, nothing recorded. The current track is looked up "
                          "for preset matching and album art."),
-        (BY["cardgames"],"Nothing collected. The app contains no networking code at all."),
+        (BY["politica"], "Nothing collected. Location is resolved on device and never "
+                         "transmitted."),
         (BY["poker"],    "Online play keeps your chips on our server under your Game Center "
                          "sign-in. Optional ads from Google AdMob, personalized only if you allow it."),
     ])
@@ -2194,7 +2337,7 @@ def build_privacy_index():
 </section>
 """
     page("privacy.html", "Privacy policies — Owl Orchard",
-         "Privacy policies for Hex Chess, Politica, Prism, Card Games for iMessage, and Pocket "
+         "Privacy policies for Card Games for iMessage, Hex Chess, Prism, Politica, and Pocket "
          "Poker. No third-party analytics, no tracking without permission, nothing sold.",
          body)
 
@@ -2234,6 +2377,8 @@ def build_404():
 
 # ================================================================== extras
 
+LASTMOD = "2026-12-12"      # the sitemap's date: the day the pages last changed
+
 # Standalone favicon: the bare mark, no tile. Transparent background, so the
 # colour has to follow the tab bar — brand green on light, cream on dark, via a
 # prefers-color-scheme block (custom properties do not resolve in a favicon
@@ -2241,8 +2386,8 @@ def build_404():
 # box (0..1600 x, 0..850 y) padded to a centred square.
 OWL_FILE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -575 2000 2000">
   <style>
-    svg { color: #2f5d3f; }
-    @media (prefers-color-scheme: dark) { svg { color: #fbfaf7; } }
+    svg { color: #0f8a5c; }
+    @media (prefers-color-scheme: dark) { svg { color: #f5f5f7; } }
   </style>
   <g fill="currentColor">
     <rect width="425" height="100"/>
@@ -2317,7 +2462,7 @@ def build_extras():
     urls += [a["privacy"] for a in APPS]
     urls += [a["support"] for a in APPS if a.get("support")]
     entries = "".join(
-        f"\n  <url><loc>{SITE}{u}</loc><lastmod>2026-08-31</lastmod>"
+        f"\n  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod>"
         f"<priority>{'1.0' if u == '/' else '0.8' if not u.startswith('/privacy') else '0.4'}</priority></url>"
         for u in urls
     )

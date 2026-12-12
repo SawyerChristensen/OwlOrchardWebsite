@@ -4,21 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Owl Orchard</title>
-<meta name="description" content="Owl Orchard LLC is an independent software studio in Oregon building native Swift apps for iPhone, iPad, and Mac.">
+<meta name="description" content="Owl Orchard LLC is an independent software studio building native Swift apps for iPhone, iPad, and Mac.">
 <link rel="canonical" href="https://owlorchard.com/about.html">
 <link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/assets/owl.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/owl-192.png">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12140f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owl Orchard">
 <meta property="og:title" content="About — Owl Orchard">
-<meta property="og:description" content="Owl Orchard LLC is an independent software studio in Oregon building native Swift apps for iPhone, iPad, and Mac.">
+<meta property="og:description" content="Owl Orchard LLC is an independent software studio building native Swift apps for iPhone, iPad, and Mac.">
 <meta property="og:url" content="https://owlorchard.com/about.html">
-<meta name="twitter:card" content="summary">
-<script>document.documentElement.className += " js";</script>
+<meta property="og:image" content="https://owlorchard.com/assets/og/owlorchard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+document.documentElement.className += " js";
+(function () {
+  var asked = /[?&]lang=([a-z]{2})/.exec(location.search);
+  var want = asked ? [asked[1]] : (navigator.languages || [navigator.language || "en"]);
+  if (!want.length || /^en/i.test(want[0]) || !("MutationObserver" in window)) return;
+  function localize(img) {
+    var have = img.getAttribute("data-langs").split(" ");
+    for (var i = 0; i < want.length; i++) {
+      var code = String(want[i]).toLowerCase().split("-")[0];
+      if (code === "en") return;
+      if (have.indexOf(code) < 0) continue;
+      img.setAttribute("srcset", img.getAttribute("srcset").replace(/\/en\//g, "/" + code + "/"));
+      img.setAttribute("src", img.getAttribute("src").replace("/en/", "/" + code + "/"));
+      return;
+    }
+  }
+  var watch = new MutationObserver(function (changes) {
+    for (var i = 0; i < changes.length; i++) {
+      var added = changes[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        if (added[j].nodeName === "IMG" && added[j].hasAttribute("data-langs")) localize(added[j]);
+      }
+    }
+  });
+  watch.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { watch.disconnect(); });
+})();
+</script>
 </head>
 <body>
 
@@ -41,8 +72,9 @@
   <div class="wrap">
     <div class="prose">
       <span class="eyebrow">About</span>
-      <h1>Homegrown in Oregon.</h1>
-      <p class="lede">Owl Orchard builds native applications for iPhone, iPad, and Mac.</p>
+      <h1>An independent studio, small on purpose.</h1>
+      <p class="lede">Owl Orchard builds native apps and games for iPhone, iPad, and Mac, written
+      in Swift and SwiftUI.</p>
     </div>
   </div>
 </section>
@@ -50,29 +82,34 @@
 <section class="section" style="padding-top:clamp(36px,5vw,52px)">
   <div class="wrap">
     <div class="prose">
-      <h2>Small on purpose</h2>
-      <p>Owl Orchard is independent, with no investors and no growth target. Nobody here making the case for an
-      analytics SDK, nobody who needs a retention metric to move, and no reason for any of
-      these apps to want anything from you beyond the time you choose to spend in them. Card
-      Games for iMessage ships with no networking code whatsoever. The other four are specific,
-      in writing, about the things that leave your device.</p>
+      <h2>How it works here</h2>
+      <p>Owl Orchard is independent, with no investors and no growth target to hit. The apps are
+      free to download, none carries third-party analytics, and each one&rsquo;s privacy policy says,
+      specifically, what leaves your device. Card Games for iMessage ships with no networking code
+      whatsoever.</p>
 
-      <h2>Where it is</h2>
-      <p>The studio is registered and run in Oregon, United States. Support email is answered
-      from here, usually within a day or two.</p>
+      <h2>Who is behind it</h2>
+      <p>Owl Orchard was founded by Sawyer Christensen, an independent iOS developer based in
+      Berlin, who designs, builds, and supports every app here. Much of the code is public on
+      <a href="https://github.com/SawyerChristensen" rel="noopener">GitHub</a>, and all of the apps are on the
+      <a href="https://apps.apple.com/developer/owl-orchard-llc/id1803902058" rel="noopener">App Store</a>.</p>
+
+      <h2>Get in touch</h2>
+      <p>Write to <a href="mailto:support@owlorchard.com">support@owlorchard.com</a> about any of the apps. Every message is
+      read, usually within a day or two.</p>
 
       <h2>The details</h2>
 
   <dl class="deftable">
-    <div><dt>Studio</dt><dd>Owl Orchard LLC &mdash; Oregon, United States</dd></div>
+    <div><dt>Company</dt><dd>Owl Orchard LLC, registered in Oregon, United States</dd></div>
     <div><dt>Platforms</dt><dd>iOS, iPadOS, macOS</dd></div>
-    <div><dt>Apps</dt><dd><a href="/hex-chess.html">Hex Chess</a>, <a href="/politica.html">Politica</a>, <a href="/prism.html">Prism</a>, <a href="/card-games-for-imessage.html">Card Games for iMessage</a>, and <a href="/pocketpoker.html">Pocket Poker</a></dd></div>
+    <div><dt>Apps</dt><dd><a href="/card-games-for-imessage.html">Card Games</a>, <a href="/hex-chess.html">Hex Chess</a>, <a href="/prism.html">Prism</a>, <a href="/politica.html">Politica</a>, and <a href="/pocketpoker.html">Pocket Poker</a></dd></div>
     <div><dt>Contact</dt><dd><a href="mailto:support@owlorchard.com">support@owlorchard.com</a></dd></div>
   </dl>
 
       <div class="hero-actions" style="margin-top:34px">
         <a class="btn btn-primary" href="/#apps">See the apps</a>
-        <a class="btn btn-ghost" href="/support.html">Get in touch</a>
+        <a class="btn btn-ghost" href="/support.html">Support</a>
       </div>
     </div>
   </div>
@@ -86,16 +123,16 @@
 
       <div>
         <span class="foot-brand"><svg viewBox="0 0 1600 850" aria-hidden="true" focusable="false"><g fill="currentColor"><rect width="425" height="100"/><rect x="1175" width="425" height="100"/><path d="M800 730 900 850 700 850Z"/></g><g fill="none" stroke="currentColor" stroke-width="100"><circle cx="425" cy="425" r="375"/><circle cx="1175" cy="425" r="375"/></g></svg><span>Owl Orchard</span></span>
-        <p>An independent software studio in Oregon, building native apps for Apple platforms.</p>
+        <p>An independent studio building native apps for iPhone, iPad and Mac.</p>
       </div>
 
       <div>
         <h4>Apps</h4>
         <ul>
-        <li><a href="/hex-chess.html">Hex Chess</a></li>
-        <li><a href="/politica.html">Politica</a></li>
-        <li><a href="/prism.html">Prism</a></li>
         <li><a href="/card-games-for-imessage.html">Card Games</a></li>
+        <li><a href="/hex-chess.html">Hex Chess</a></li>
+        <li><a href="/prism.html">Prism</a></li>
+        <li><a href="/politica.html">Politica</a></li>
         <li><a href="/pocketpoker.html">Pocket Poker</a></li>
         </ul>
       </div>
@@ -105,8 +142,8 @@
         <ul>
           <li><a href="/about.html">About</a></li>
           <li><a href="/support.html">Support</a></li>
+          <li><a href="https://apps.apple.com/developer/owl-orchard-llc/id1803902058" rel="noopener">App Store</a></li>
           <li><a href="https://github.com/SawyerChristensen" rel="noopener">GitHub</a></li>
-          <li><a href="mailto:support@owlorchard.com">Email</a></li>
         </ul>
       </div>
 
@@ -121,7 +158,7 @@
     </div>
 
     <div class="foot-legal">
-      <p>&copy; 2026 Owl Orchard LLC &mdash; Oregon, USA</p>
+      <p>&copy; 2026 Owl Orchard LLC</p>
       <p><a href="mailto:support@owlorchard.com">support@owlorchard.com</a></p>
     </div>
   </div>
@@ -144,20 +181,31 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 
-// The panorama only needs a "scroll sideways" hint when it actually overflows.
+// A gallery's two arrows: shown by the stylesheet only where the strip overflows and there is a
+// mouse; each steps most of a screenful, and goes away at its own end of the strip.
 (function () {
-  var panos = document.querySelectorAll(".pano");
-  if (!panos.length) return;
-  function sync() {
-    for (var i = 0; i < panos.length; i++) {
-      var p = panos[i], hint = p.nextElementSibling;
-      if (!hint || !hint.classList.contains("pano-hint")) continue;
-      hint.classList.toggle("is-scrollable", p.scrollWidth > p.clientWidth + 4);
+  var boxes = document.querySelectorAll(".gallery");
+  for (var i = 0; i < boxes.length; i++) arrows(boxes[i]);
+  function arrows(box) {
+    var strip = box.querySelector(".shots");
+    var prev = box.querySelector(".gal-prev"), next = box.querySelector(".gal-next");
+    if (!strip || !prev || !next) return;
+    function sync() {
+      var most = strip.scrollWidth - strip.clientWidth;
+      box.classList.toggle("can-scroll", most > 8);
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft > most - 8;
     }
+    function step(way) {
+      strip.scrollBy({ left: way * Math.max(240, strip.clientWidth * 0.7), behavior: "smooth" });
+    }
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    strip.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    sync();
   }
-  window.addEventListener("load", sync);
-  window.addEventListener("resize", sync);
-  sync();
 })();
 </script>
 

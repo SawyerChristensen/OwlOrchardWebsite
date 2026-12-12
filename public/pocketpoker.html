@@ -4,22 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket Poker — Owl Orchard</title>
-<meta name="description" content="Texas Hold'Em, Omaha, and 7 Card Stud, online against other players or dealt into your iMessage threads. Free to play, no rake, no real money. Coming soon.">
+<meta name="description" content="Texas Hold'em, Omaha, and 7 Card Stud: fast online tables, private games with friends, or a hand dealt into your iMessage threads. Free to play, no real money.">
 <link rel="canonical" href="https://owlorchard.com/pocketpoker.html">
 <link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/assets/poker-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/owl-192.png">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12140f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owl Orchard">
 <meta property="og:title" content="Pocket Poker — Owl Orchard">
-<meta property="og:description" content="Texas Hold'Em, Omaha, and 7 Card Stud, online against other players or dealt into your iMessage threads. Free to play, no rake, no real money. Coming soon.">
+<meta property="og:description" content="Texas Hold'em, Omaha, and 7 Card Stud: fast online tables, private games with friends, or a hand dealt into your iMessage threads. Free to play, no real money.">
 <meta property="og:url" content="https://owlorchard.com/pocketpoker.html">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pocket Poker","applicationCategory":"GameApplication","operatingSystem":"iOS 26.0 or later","url":"https://owlorchard.com/pocketpoker.html","author":{"@type":"Organization","name":"Owl Orchard LLC"},"publisher":{"@type":"Organization","name":"Owl Orchard LLC"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script>document.documentElement.className += " js";</script>
+<meta property="og:image" content="https://owlorchard.com/assets/og/poker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pocket Poker","applicationCategory":"GameApplication","operatingSystem":"iOS 26.0 or later","url":"https://owlorchard.com/pocketpoker.html","image":"https://owlorchard.com/assets/og/poker.jpg","author":{"@type":"Organization","name":"Owl Orchard LLC"},"publisher":{"@type":"Organization","name":"Owl Orchard LLC"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://apps.apple.com/app/pocket-poker-texas-holdem/id6804515003"}</script>
+<script>
+document.documentElement.className += " js";
+(function () {
+  var asked = /[?&]lang=([a-z]{2})/.exec(location.search);
+  var want = asked ? [asked[1]] : (navigator.languages || [navigator.language || "en"]);
+  if (!want.length || /^en/i.test(want[0]) || !("MutationObserver" in window)) return;
+  function localize(img) {
+    var have = img.getAttribute("data-langs").split(" ");
+    for (var i = 0; i < want.length; i++) {
+      var code = String(want[i]).toLowerCase().split("-")[0];
+      if (code === "en") return;
+      if (have.indexOf(code) < 0) continue;
+      img.setAttribute("srcset", img.getAttribute("srcset").replace(/\/en\//g, "/" + code + "/"));
+      img.setAttribute("src", img.getAttribute("src").replace("/en/", "/" + code + "/"));
+      return;
+    }
+  }
+  var watch = new MutationObserver(function (changes) {
+    for (var i = 0; i < changes.length; i++) {
+      var added = changes[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        if (added[j].nodeName === "IMG" && added[j].hasAttribute("data-langs")) localize(added[j]);
+      }
+    }
+  });
+  watch.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { watch.disconnect(); });
+})();
+</script>
 </head>
 <body class="t-poker">
 
@@ -38,50 +69,55 @@
 
 <main id="main">
 
-<section class="hero t-poker">
+<section class="app-hero t-poker">
   <div class="wrap">
-
-  <div class="app-head">
-    <img src="/assets/poker-icon.png" alt="Pocket Poker app icon" width="116" height="116">
-    <div>
-      <h1>Pocket Poker</h1>
-      <p class="tagline">Deal a hand online, or into the group chat.</p>
-      <div class="pills"><span class="pill pill-soon">Coming soon</span><span class="pill">iOS 26+</span><span class="pill">Free</span><span class="pill">No rake</span><span class="pill">No real money</span></div>
+    <div class="app-head">
+      <img class="app-icon" src="/assets/poker-icon.png" alt="Pocket Poker app icon" width="128" height="128">
+      <div>
+        <h1>Pocket Poker</h1>
+        <p class="tagline">Texas Hold&rsquo;em, Omaha and 7 Card Stud, online or in the group chat.</p>
+        <ul class="pills"><li class="pill">iPhone &amp; iPad</li><li class="pill">Free</li><li class="pill">No real money</li><li class="pill">17+</li></ul>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="store-badge" href="https://apps.apple.com/app/pocket-poker-texas-holdem/id6804515003" rel="noopener"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="168" height="56"></picture></a>
+      <a class="btn btn-ghost" href="/pocketpoker/support.html">Support</a>
     </div>
   </div>
-
-  <div class="hero-actions"><span class="btn" aria-disabled="true">Coming soon to the App Store</span>
-    <a class="btn btn-ghost" href="/pocketpoker/support.html">Support</a>
-  </div>
-  </div>
 </section>
 
-<section class="section-sm t-poker" style="padding-bottom:0">
-
-<div class="pano" role="group" aria-label="Pocket Poker: Texas Hold&rsquo;Em, Omaha, and 7 Card Stud dealt into a text thread, with chips, betting rounds, and group chat tables">
-  <img src="/assets/pano/poker.jpg" alt="Pocket Poker: Texas Hold&rsquo;Em, Omaha, and 7 Card Stud dealt into a text thread, with chips, betting rounds, and group chat tables" width="2311" height="1000" fetchpriority="high">
-</div>
-<p class="pano-hint"><span>Scroll sideways for the rest &rarr;</span></p>
+<section class="gallery t-poker" aria-label="Screenshots of Pocket Poker">
+  <ul class="shots" tabindex="0">
+    <li><img src="/assets/shots/poker/en/1-720.webp" srcset="/assets/shots/poker/en/1-400.webp 400w, /assets/shots/poker/en/1-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1565" alt="Online poker in seconds: a Quick Play table. Tap to play" loading="lazy" decoding="async" data-langs="de"></li>
+    <li><img src="/assets/shots/poker/en/2-720.webp" srcset="/assets/shots/poker/en/2-400.webp 400w, /assets/shots/poker/en/2-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1565" alt="Poker night with friends: a private table joined with a code. No sign-up" loading="lazy" decoding="async" data-langs="de"></li>
+    <li><img src="/assets/shots/poker/en/3-720.webp" srcset="/assets/shots/poker/en/3-400.webp 400w, /assets/shots/poker/en/3-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1565" alt="Get better every hand: the dealer explains the best play" loading="lazy" decoding="async" data-langs="de"></li>
+    <li><img src="/assets/shots/poker/en/4-720.webp" srcset="/assets/shots/poker/en/4-400.webp 400w, /assets/shots/poker/en/4-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1565" alt="Ten leagues to unlock" loading="lazy" decoding="async" data-langs="de"></li>
+    <li><img src="/assets/shots/poker/en/5-720.webp" srcset="/assets/shots/poker/en/5-400.webp 400w, /assets/shots/poker/en/5-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1565" alt="Chips refill every day: the daily chips" loading="lazy" decoding="async" data-langs="de"></li>
+    <li><img src="/assets/shots/poker/en/6-720.webp" srcset="/assets/shots/poker/en/6-400.webp 400w, /assets/shots/poker/en/6-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1565" alt="Dress your deck: card backs to choose from" loading="lazy" decoding="async" data-langs="de"></li>
+    <li><img src="/assets/shots/poker/en/7-720.webp" srcset="/assets/shots/poker/en/7-400.webp 400w, /assets/shots/poker/en/7-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1565" alt="Know your game: your playing style and statistics" loading="lazy" decoding="async" data-langs="de"></li>
+    <li><img src="/assets/shots/poker/en/8-720.webp" srcset="/assets/shots/poker/en/8-400.webp 400w, /assets/shots/poker/en/8-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1565" alt="Pocket Poker: 10,000 chips every day!" loading="lazy" decoding="async" data-langs="de"></li>
+  </ul>
+  <button class="gal-btn gal-prev" type="button" aria-label="Earlier screenshots" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="gal-btn gal-next" type="button" aria-label="More screenshots"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 
-<section class="section t-poker" style="padding-top:0">
+<section class="section t-poker" style="padding-top:clamp(20px,3vw,36px)">
   <div class="wrap">
     <div class="prose">
-      <p class="lede">Three poker games, played two ways: at fast online tables against real
-      players, or dealt into the conversations you are already having, where everyone plays at
-      their own pace.</p>
+      <p class="lede">Three poker games, played wherever your friends are: at fast online tables,
+      at a private table of your own, or dealt into the conversations you are already having.</p>
 
-      <p>Sit down in one tap and you are in the next hand; fold, and you are dealt straight into
-      another. Ten leagues run from The Garage to Mount Olympus, the blinds climbing as you go.
-      Between hands, the dealer teaches: the rules of every game, the ideas behind good play,
-      and an AI trainer that deals you real spots and gives its verdict on each decision.</p>
+      <p>Sit down in one tap and you are in the next hand; fold, and you can move straight to a
+      new table. Ten leagues run from the low stakes of The Garage to the high-roller tables of
+      The Space Hotel and beyond, each its own place: an animated scene, a felt, a dealer dressed
+      for the room, and a soundtrack to match.</p>
 
       <h2>The games</h2>
     </div>
 
   <ul class="features reveal">
     <li>
-      <h3>Texas Hold&rsquo;Em</h3>
+      <h3>Texas Hold&rsquo;em</h3>
       <p>Two hole cards each and five community cards shared across the flop, turn, and river, with a betting round at every street.</p>
     </li>
     <li>
@@ -98,27 +134,58 @@
       <h2>Ways to play</h2>
     </div>
 
-  <ul class="features reveal">
+  <ul class="features two reveal">
     <li>
       <h3>Quick Play</h3>
-      <p>Fast-fold tables online. Buy in from your chips, play as long as you like, and leave whenever you want. Step away and your seat waits a minute for you.</p>
+      <p>One tap deals you into a fast online table of up to six. Fold, and you can move straight to a new table instead of waiting out the hand.</p>
+    </li>
+    <li>
+      <h3>Host &amp; Join</h3>
+      <p>Open a private table for up to nine players and invite your friends with a six-character code or a link. Everyone sits down with a full stack on the house, so private games never touch your chips.</p>
     </li>
     <li>
       <h3>In Messages</h3>
       <p>Deal a hand into a conversation and play it turn by turn, one on one or with the whole group. A game can take an afternoon or a week.</p>
     </li>
     <li>
-      <h3>Learn</h3>
-      <p>The rules of each game, the concepts behind good play, and a free AI trainer that puts you in real spots and tells you how it would play them.</p>
+      <h3>On a FaceTime call</h3>
+      <p>With SharePlay, everyone on the call sits down at one table.</p>
     </li>
   </ul>
 
     <div class="prose">
+      <h2>Learn as you play</h2>
+    </div>
+
+  <ul class="features two reveal">
+    <li>
+      <h3>Rules</h3>
+      <p>Every game explained a page at a time, with the hand rankings.</p>
+    </li>
+    <li>
+      <h3>Concepts</h3>
+      <p>Twenty-four short lessons on position, pot odds, outs, bet sizing, bluffing and more.</p>
+    </li>
+    <li>
+      <h3>Puzzles</h3>
+      <p>Endless hands, each with one best play, and the dealer explains why.</p>
+    </li>
+    <li>
+      <h3>Review</h3>
+      <p>The hands you misplayed, dealt back to you costliest first, so you can see the better play.</p>
+    </li>
+  </ul>
+
+    <div class="prose">
+      <h2>Stats and trophies</h2>
+      <p>Track your VPIP, PFR, showdown wins and more, and find out whether you play like a Pro,
+      a Maniac, a Rock or a Fish. There are 51 Game Center achievements to earn and a Chips Won
+      leaderboard to climb.</p>
+
       <h2>Chips</h2>
-      <p>Everyone starts with 10,000 chips, and a stack that runs low refills itself, a chip at
-      a time, back up to 10,000. For more, win them, watch a short ad (1,000 chips, up to five a
-      day), or pick up a chip pack. There is no rake: every chip in a pot goes to the players
-      who win it.</p>
+      <p>Everyone starts with 10,000 chips, and a stack that runs low refills itself, back up
+      to 10,000. For more, win them, collect your daily chips, watch a short ad, or pick up a chip
+      pack. There is no rake: every chip in a pot goes to the players who win it.</p>
 
       <h2>No real money, ever</h2>
       <p>Pocket Poker is a simulated card game. Chips can be bought, but they are for play only:
@@ -128,36 +195,83 @@
 
       <h2>What it costs</h2>
       <p>Every game is free. Chip packs and deck designs are optional, bought once through
-      Apple&rsquo;s own purchase system, and designs can be bought with chips too. A design bought
-      here also unlocks in Card Games for iMessage.</p>
-
-      <h2>Languages</h2>
-      <p>Fully localized in more than 20 languages, following your device language
-      automatically.</p>
+      Apple&rsquo;s own purchase system, and designs can be won by playing or bought with chips too.
+      A design bought here also unlocks in Card Games for iMessage.</p>
 
       <h2>Details</h2>
 
   <dl class="deftable">
     <div><dt>Platforms</dt><dd>iPhone and iPad, iOS 26.0 or later</dd></div>
     <div><dt>Includes</dt><dd>An iMessage app, for games inside your conversations</dd></div>
-    <div><dt>Online play</dt><dd>Sign in with Game Center &mdash; no separate account</dd></div>
+    <div><dt>Accounts</dt><dd>None needed. Play as a guest from the first tap, or sign in to Game Center for your name and photo at the table, achievements, and the leaderboard</dd></div>
     <div><dt>Price</dt><dd>Free, with optional chip packs and card backs</dd></div>
-    <div><dt>Languages</dt><dd>20+</dd></div>
-    <div><dt>Status</dt><dd>Finished and on its way to the App Store</dd></div>
+    <div><dt>Languages</dt><dd>26</dd></div>
+    <div><dt>Age rating</dt><dd>17+</dd></div>
   </dl>
-
-      <div class="callout">
-        <p><strong>Not on the App Store yet.</strong> Pocket Poker is complete and going through
-        review. This page will get a download button the moment it is live &mdash; in the
-        meantime, <a href="/pocketpoker/support.html">get in touch</a> if you have questions.</p>
-      </div>
 
       <h2>Privacy</h2>
       <p>Online play and the Chip Bank keep your chips on Owl Orchard&rsquo;s server, under your
-      Game Center sign-in. Ads come from Google AdMob and play only when you choose to watch one.
-      They are personalized only if you allow it, which the app asks the first time you tap to
-      watch one. Read the
+      Game Center sign-in or a guest account. Ads come from Google AdMob and play only when you
+      choose to watch one. They are personalized only if you allow it, which the app asks the
+      first time you tap to watch one. Read the
       <a href="/pocketpoker/privacy.html">full privacy policy</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm t-poker" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-box">
+      <img class="app-icon" src="/assets/poker-icon.png" alt="" width="84" height="84" loading="lazy">
+      <div>
+        <h2>Get Pocket Poker</h2>
+        <p>Free on the App Store, for iPhone and iPad.</p>
+      </div>
+      <a class="store-badge" href="https://apps.apple.com/app/pocket-poker-texas-holdem/id6804515003" rel="noopener"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="168" height="56" loading="lazy"></picture></a>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <h2>More from Owl Orchard</h2>
+    <div class="appgrid more-apps">
+      <a class="card t-cardgames" href="/card-games-for-imessage.html">
+        <div class="card-top">
+          <img class="icon" src="/assets/cardgames-icon.png" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Card Games</h3>
+            <p class="card-sub">iMessage app</p>
+          </div>
+        </div>
+      </a>
+      <a class="card t-hexchess" href="/hex-chess.html">
+        <div class="card-top">
+          <img class="icon" src="/assets/hexchess-icon.png" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Hex Chess</h3>
+            <p class="card-sub">iPhone, iPad &amp; Mac</p>
+          </div>
+        </div>
+      </a>
+      <a class="card t-prism" href="/prism.html">
+        <div class="card-top">
+          <img class="icon" src="/assets/prism-icon.png" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Prism</h3>
+            <p class="card-sub">Mac</p>
+          </div>
+        </div>
+      </a>
+      <a class="card t-politica" href="/politica.html">
+        <div class="card-top">
+          <img class="icon" src="/assets/politica-icon.png" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Politica</h3>
+            <p class="card-sub">iPhone &amp; iPad</p>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -170,16 +284,16 @@
 
       <div>
         <span class="foot-brand"><svg viewBox="0 0 1600 850" aria-hidden="true" focusable="false"><g fill="currentColor"><rect width="425" height="100"/><rect x="1175" width="425" height="100"/><path d="M800 730 900 850 700 850Z"/></g><g fill="none" stroke="currentColor" stroke-width="100"><circle cx="425" cy="425" r="375"/><circle cx="1175" cy="425" r="375"/></g></svg><span>Owl Orchard</span></span>
-        <p>An independent software studio in Oregon, building native apps for Apple platforms.</p>
+        <p>An independent studio building native apps for iPhone, iPad and Mac.</p>
       </div>
 
       <div>
         <h4>Apps</h4>
         <ul>
-        <li><a href="/hex-chess.html">Hex Chess</a></li>
-        <li><a href="/politica.html">Politica</a></li>
-        <li><a href="/prism.html">Prism</a></li>
         <li><a href="/card-games-for-imessage.html">Card Games</a></li>
+        <li><a href="/hex-chess.html">Hex Chess</a></li>
+        <li><a href="/prism.html">Prism</a></li>
+        <li><a href="/politica.html">Politica</a></li>
         <li><a href="/pocketpoker.html">Pocket Poker</a></li>
         </ul>
       </div>
@@ -189,8 +303,8 @@
         <ul>
           <li><a href="/about.html">About</a></li>
           <li><a href="/support.html">Support</a></li>
+          <li><a href="https://apps.apple.com/developer/owl-orchard-llc/id1803902058" rel="noopener">App Store</a></li>
           <li><a href="https://github.com/SawyerChristensen" rel="noopener">GitHub</a></li>
-          <li><a href="mailto:support@owlorchard.com">Email</a></li>
         </ul>
       </div>
 
@@ -205,7 +319,7 @@
     </div>
 
     <div class="foot-legal">
-      <p>&copy; 2026 Owl Orchard LLC &mdash; Oregon, USA</p>
+      <p>&copy; 2026 Owl Orchard LLC</p>
       <p><a href="mailto:support@owlorchard.com">support@owlorchard.com</a></p>
     </div>
   </div>
@@ -228,20 +342,31 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 
-// The panorama only needs a "scroll sideways" hint when it actually overflows.
+// A gallery's two arrows: shown by the stylesheet only where the strip overflows and there is a
+// mouse; each steps most of a screenful, and goes away at its own end of the strip.
 (function () {
-  var panos = document.querySelectorAll(".pano");
-  if (!panos.length) return;
-  function sync() {
-    for (var i = 0; i < panos.length; i++) {
-      var p = panos[i], hint = p.nextElementSibling;
-      if (!hint || !hint.classList.contains("pano-hint")) continue;
-      hint.classList.toggle("is-scrollable", p.scrollWidth > p.clientWidth + 4);
+  var boxes = document.querySelectorAll(".gallery");
+  for (var i = 0; i < boxes.length; i++) arrows(boxes[i]);
+  function arrows(box) {
+    var strip = box.querySelector(".shots");
+    var prev = box.querySelector(".gal-prev"), next = box.querySelector(".gal-next");
+    if (!strip || !prev || !next) return;
+    function sync() {
+      var most = strip.scrollWidth - strip.clientWidth;
+      box.classList.toggle("can-scroll", most > 8);
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft > most - 8;
     }
+    function step(way) {
+      strip.scrollBy({ left: way * Math.max(240, strip.clientWidth * 0.7), behavior: "smooth" });
+    }
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    strip.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    sync();
   }
-  window.addEventListener("load", sync);
-  window.addEventListener("resize", sync);
-  sync();
 })();
 </script>
 

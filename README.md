@@ -7,8 +7,10 @@ JavaScript required to read any page.**
 ```
 wrangler.jsonc                          Cloudflare Workers static-assets config
 tools/build.py                          Page generator (see "Editing" below)
+tools/shots.py                          Picture generator: listing slides, app icons, link previews
+tools/shots-src/                        The two pictures that exist nowhere but the App Store
 public/
-  index.html                            Home — studio intro + all five apps
+  index.html                            Home — studio intro + all five apps, most downloaded first
   hex-chess.html                        Hex Chess (owlorchard.com/hexchess redirects here)
   hexchess/invite.html                  A Hex Chess game's invite, served for every /hexchess/join/<code>
   hexchess/support.html                 Support — Hex Chess (its App Store Support URL, from 2.0)
@@ -35,10 +37,12 @@ public/
                                         and /hexchess/game
   assets/
     owl.svg, owl-192.png                Site mark / favicon / apple-touch-icon
-    *-icon.png                          App icons, 512px, from each project's asset catalog
+    *-icon.png                          App icons, 384px, from each app's 1024px Liquid Glass render
+    manrope-latin.woff2                 The heading typeface
     hexchess-invite-card.jpg            A Hex Chess invite's link preview, 1200 × 630, drawn by
                                         scripts/invite-card.swift in the app's repository
-    pano/*.jpg                          Full App Store panorama banner per app
+    shots/<app>/<lang>/<n>-<width>.webp One file per App Store slide, two widths, English and German
+    og/*.jpg                            Link previews, 1200 × 630: the studio's and one per app
 ```
 
 ## Editing
@@ -53,8 +57,35 @@ python3 tools/build.py
 
 It rewrites every file in `public/` except `style.css` and `assets/`. **Hand-editing the HTML
 works too, but the next `build.py` run overwrites it** — so put real changes in the generator.
-`style.css` and everything in `assets/` are maintained by hand and are never touched by the
-generator.
+`style.css` is maintained by hand and is never touched by the generator.
+
+The apps, their order, their store links and their slides are the `APPS` list at the top of
+`build.py`. The order is by downloads (first-time downloads in App Store Connect's sales reports,
+December 2025 to November 2026: Card Games, Hex Chess, Prism, Politica, then Pocket Poker, which
+launched in November 2026 and carries a "New" tag). Store links are country-neutral
+(`apps.apple.com/app/<slug>/id<id>`), so each visitor lands in their own storefront.
+
+## Pictures
+
+The slides on each app's page, the five app icons and the link previews are made from each app's
+App Store listing graphics by `tools/shots.py` (it needs Pillow), which reads them from where each
+app's collection folder keeps them:
+
+```
+python3 tools/shots.py            # every app, or name one: python3 tools/shots.py poker
+python3 tools/build.py
+```
+
+Run it when a listing's slides change. `SLIDES` in `shots.py` names the source files per app and
+language; each app's `shots` in `build.py` names how many slides there are, which languages, and
+their alt text.
+
+**German slides.** A slide that exists in German (Card Games, Hex Chess, Pocket Poker, and Prism's
+title slide) carries `data-langs="de"`, and a small script in the page's head points it at the
+German file when the browser's first-choice language is German, before the picture is fetched. It
+goes by the browser's language (`navigator.languages`), not the visitor's address. Add `?lang=de`
+to any address to see it. Another language is one more entry in `SLIDES` and its code in that
+app's `langs`.
 
 ## Local preview
 
@@ -64,6 +95,10 @@ python3 -m http.server 8931 --directory public
 
 Then open http://localhost:8931. Links use absolute paths (`/style.css`), so open it through a
 server rather than double-clicking the files. `.claude/launch.json` runs the same command.
+
+That server knows nothing of `_redirects` or the 404 page. `npx wrangler dev --port 8931` serves the
+site as Cloudflare does: `/hexchess` redirects, `/hexchess/join/<code>` shows the invite page, and
+addresses work without `.html`.
 
 ## Deploy (Cloudflare Workers — static assets)
 
@@ -95,17 +130,26 @@ link. Anything else under that address it hands on to this site.
 
 ## Design notes
 
-- **Per-app accents.** `style.css` defines `--accent` per app via `.t-hexchess`, `.t-politica`,
-  `.t-prism`, `.t-cardgames`, `.t-poker`. Put the class on a section (or card) and buttons,
-  pills, rules, and hero tints pick it up. Both light and dark values are defined.
-- **Panorama banners.** Each app page shows its full App Store panorama at a fixed height in a
-  horizontally scrollable, full-bleed strip, rather than sliced screenshots. `pano/*.jpg` are
-  1000px tall. The "scroll sideways" hint below each one is shown by script only when the
-  banner actually overflows, so it never lies on a wide screen.
-- **App icons are the Liquid Glass renders**, 256px with transparent squircle corners and a
-  baked-in bevel and shadow — so CSS adds no border, radius, or box-shadow of its own. Prism and
-  Poker came from the rendered PNGs in their collection folders; Hex Chess, Politica, and Card
-  Games were rendered from their `.icon` bundles with `actool` (see "Regenerating icons").
+- **Palette.** Pages are neutral: white, or near-black (`#0a0a0c`) in dark mode, with ink
+  (text-coloured) pill buttons. The brand colour is the logo's emerald (`#0f8a5c` light,
+  `#45cf94` dark), used for links, eyebrows and the mark. Headings are Manrope; body text is the
+  system face.
+- **Per-app tints.** `style.css` defines `--accent`, `--tint-a` and `--tint-b` per app via
+  `.t-cardgames`, `.t-hexchess`, `.t-prism`, `.t-politica`, `.t-poker`. Put the class on a section
+  (or card) and its eyebrow, links, and background wash pick it up. Both light and dark values
+  are defined.
+- **Slides, not panoramas.** Each app page shows its App Store slides as separate pictures in a
+  horizontally scrolling strip (`gallery()` in `build.py`, `.gallery` / `.shots` in `style.css`):
+  scroll-snapped, full-bleed, lined up with the page's left edge, with rounded corners and a gap
+  between slides. The joined panorama banners are gone, and with them the seams where slides that
+  were never meant to touch met. Each card on the home page shows three of its app's slides (two for
+  Prism, whose slides are landscape): `pick` in that app's `shots`.
+- **App icons are the Liquid Glass renders**, 384px with transparent squircle corners and a
+  baked-in bevel and shadow, so CSS adds no border, radius, or box-shadow of its own. All five are
+  scaled from 1024px renders by `tools/shots.py` and fill their canvas alike. Card Games' render
+  is paler than its icon on the store, so its icon is the store's artwork cut to the same shape.
+- **The App Store badges are Apple's own**, loaded from Apple's marketing toolbox, never copied
+  or redrawn.
 - **The owl mark** in `assets/owl.svg` and inline in the page header is exact vector geometry
   read off the live shape layers in `Documents/OwlOrchard/owlOrchardLogo.psd`: two tangent rings
   (r=375, stroke 100, centres 750 apart), two eyebrow bars flush with the ring tops, and a
@@ -115,8 +159,9 @@ link. Anything else under that address it hands on to this site.
   constants in `tools/build.py`; `assets/owl-192.png` is the apple-touch-icon, rendered from
   `assets/owl.svg` at 192px (see "Regenerating icons"). Hex Chess's pages name the app's flat
   icon for both instead (`assets/hexchess-flat-192.png`).
-- **Progressive enhancement.** The only JavaScript is a scroll-reveal animation and the pano
-  hint. Both no-op without JS, and both respect `prefers-reduced-motion`.
+- **Progressive enhancement.** The only JavaScript is a scroll-reveal animation, the gallery's
+  previous / next arrows, and the German slide swap. All three no-op without JS (the gallery still
+  scrolls by touch, trackpad or keyboard), and the animation respects `prefers-reduced-motion`.
 
 ## Regenerating icons
 
@@ -141,21 +186,24 @@ Another app gets the same by a `favicon` in its `APPS` entry (`FAVICON` in `tool
 page a finished Hex Chess game's link opens is not this site's: the Worker `hexchess-share`, in
 the Chexx repository, answers `/hexchess/game*` in front of it and serves the same icon itself.
 
-Liquid Glass icons cannot be rendered from a `.icon` bundle by hand — `actool` does it. The
-macOS target is the one that emits transparent rounded corners:
+The five app icons come from `tools/shots.py`, which scales each app's 1024px Liquid Glass render
+(`ICONS` in that file) to 384px. A new app's goes in the same way: export its icon from Icon
+Composer at 1024px, name the file in `ICONS`, and re-run `tools/shots.py`.
+
+`actool` can also render a `.icon` bundle (a Liquid Glass icon cannot be rendered by hand), and
+the macOS target is the one that emits transparent rounded corners, but the largest it emits is
+256px, smaller than the site now uses:
 
 ```
 xcrun actool --app-icon <Name> --compile <outdir> --platform macosx \
   --minimum-deployment-target 26.0 --target-device mac \
   --output-partial-info-plist /tmp/p.plist <path>/<Name>.icon
 iconutil -c iconset <outdir>/<Name>.icns -o <outdir>/set.iconset
-# use set.iconset/icon_128x128@2x.png — 256px, the largest actool emits
+# set.iconset/icon_128x128@2x.png — 256px, the largest actool emits
 ```
 
 Pass absolute paths; `actool` caches a working directory via `ibtoold` and will silently write
-somewhere else if you rely on `cd`. 256px is enough for every size the site displays (largest is
-116px, so 2× is covered), but a 512px or 1024px export straight out of Icon Composer would be
-better if you ever want one — drop it in `public/assets/<app>-icon.png` and nothing else changes.
+somewhere else if you rely on `cd`.
 
 ## App Store Connect URLs
 
@@ -177,13 +225,10 @@ All relative to `https://owlorchard.com`.
   `PoliticaSupport`, `PrismSupport`, `PocketPokerSupport`, `DeckedOutSupport`,
   `PoliticaPrivacyPolicy`, `PrismPrivacyPolicy`, `PocketPokerPrivacyPolicy`. Their content was
   carried over and expanded here. Point App Store Connect at this site, then archive them.
-- **App Store developer name is "Sawyer Christensen", not "Owl Orchard LLC".** The site treats
-  Owl Orchard as the studio and names Sawyer as the developer, which is accurate either way —
-  but if the App Store listings should read "Owl Orchard LLC", that is an App Store Connect
-  change, and the three non-LLC privacy policies should be reworded to match.
 - **Privacy claims are per-app, deliberately.** Only the two iMessage apps claim "no networking
   code." Hex Chess (Firebase), Politica (government APIs), and Prism (ReccoBeats) each describe
   what actually leaves the device. If any app's behaviour changes, its policy must change too.
-- **Poker for iMessage** is marked "Coming soon". Once it is live, add its App Store URL to
-  `APPS` in `tools/build.py` and re-run the generator — the button, badge, and structured data
-  all update from that one field.
+- **Hex Chess's page describes 2.0**, which was waiting for App Review on 12 December 2026 while
+  the store still served 1.4.0. Its slides are 2.0's listing. Nothing to do once 2.0 is out.
+- **Politica has no German slides**, and Prism only its title slide: the others have no words on
+  them or were never localized. Those pages stay English for a German browser.

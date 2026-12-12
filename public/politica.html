@@ -10,16 +10,47 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/assets/politica-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/owl-192.png">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12140f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owl Orchard">
 <meta property="og:title" content="Politica: Congress Tracker — Owl Orchard">
 <meta property="og:description" content="Politica tracks the U.S. Congress on your iPhone: your representatives, live bill progress, roll-call votes, campaign finance, and an interactive district map. Free.">
 <meta property="og:url" content="https://owlorchard.com/politica.html">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Politica: Congress Tracker","applicationCategory":"MobileApplication","operatingSystem":"iOS 18.0 or later","url":"https://owlorchard.com/politica.html","author":{"@type":"Organization","name":"Owl Orchard LLC"},"publisher":{"@type":"Organization","name":"Owl Orchard LLC"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://apps.apple.com/us/app/politica-congress-tracker/id6786447664"}</script>
-<script>document.documentElement.className += " js";</script>
+<meta property="og:image" content="https://owlorchard.com/assets/og/politica.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Politica: Congress Tracker","applicationCategory":"MobileApplication","operatingSystem":"iOS 18.0 or later","url":"https://owlorchard.com/politica.html","image":"https://owlorchard.com/assets/og/politica.jpg","author":{"@type":"Organization","name":"Owl Orchard LLC"},"publisher":{"@type":"Organization","name":"Owl Orchard LLC"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://apps.apple.com/app/politica-congress-tracker/id6786447664"}</script>
+<script>
+document.documentElement.className += " js";
+(function () {
+  var asked = /[?&]lang=([a-z]{2})/.exec(location.search);
+  var want = asked ? [asked[1]] : (navigator.languages || [navigator.language || "en"]);
+  if (!want.length || /^en/i.test(want[0]) || !("MutationObserver" in window)) return;
+  function localize(img) {
+    var have = img.getAttribute("data-langs").split(" ");
+    for (var i = 0; i < want.length; i++) {
+      var code = String(want[i]).toLowerCase().split("-")[0];
+      if (code === "en") return;
+      if (have.indexOf(code) < 0) continue;
+      img.setAttribute("srcset", img.getAttribute("srcset").replace(/\/en\//g, "/" + code + "/"));
+      img.setAttribute("src", img.getAttribute("src").replace("/en/", "/" + code + "/"));
+      return;
+    }
+  }
+  var watch = new MutationObserver(function (changes) {
+    for (var i = 0; i < changes.length; i++) {
+      var added = changes[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        if (added[j].nodeName === "IMG" && added[j].hasAttribute("data-langs")) localize(added[j]);
+      }
+    }
+  });
+  watch.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { watch.disconnect(); });
+})();
+</script>
 </head>
 <body class="t-politica">
 
@@ -38,45 +69,49 @@
 
 <main id="main">
 
-<section class="hero t-politica">
+<section class="app-hero t-politica">
   <div class="wrap">
-
-  <div class="app-head">
-    <img src="/assets/politica-icon.png" alt="Politica app icon" width="116" height="116">
-    <div>
-      <h1>Politica: Congress Tracker</h1>
-      <p class="tagline">Congress, made legible.</p>
-      <div class="pills"><span class="pill pill-live">On the App Store</span><span class="pill">iOS 18+</span><span class="pill">Free</span><span class="pill">No account</span></div>
+    <div class="app-head">
+      <img class="app-icon" src="/assets/politica-icon.png" alt="Politica app icon" width="128" height="128">
+      <div>
+        <h1>Politica: Congress Tracker</h1>
+        <p class="tagline">Your representatives, their votes, and who funds them.</p>
+        <ul class="pills"><li class="pill">iPhone &amp; iPad</li><li class="pill">Free</li><li class="pill">No account</li></ul>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="store-badge" href="https://apps.apple.com/app/politica-congress-tracker/id6786447664" rel="noopener"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="168" height="56"></picture></a>
+      <a class="btn btn-ghost" href="/support.html">Support</a>
     </div>
   </div>
-
-  <div class="hero-actions"><a class="btn btn-primary" href="https://apps.apple.com/us/app/politica-congress-tracker/id6786447664" rel="noopener">Download on the App Store</a>
-    <a class="btn btn-ghost" href="/support.html">Support</a>
-  </div>
-  </div>
 </section>
 
-<section class="section-sm t-politica" style="padding-bottom:0">
-
-<div class="pano" role="group" aria-label="Politica: the recent bills feed, bill detail with roll-call votes, representative profiles, campaign funders, and the interactive congressional district map">
-  <img src="/assets/pano/politica.jpg" alt="Politica: the recent bills feed, bill detail with roll-call votes, representative profiles, campaign funders, and the interactive congressional district map" width="2773" height="1000" fetchpriority="high">
-</div>
-<p class="pano-hint"><span>Scroll sideways for the rest &rarr;</span></p>
+<section class="gallery t-politica" aria-label="Screenshots of Politica">
+  <ul class="shots" tabindex="0">
+    <li><img src="/assets/shots/politica/en/1-720.webp" srcset="/assets/shots/politica/en/1-400.webp 400w, /assets/shots/politica/en/1-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1558" alt="See bills in Congress: the feed of recent bills" loading="lazy" decoding="async"></li>
+    <li><img src="/assets/shots/politica/en/2-720.webp" srcset="/assets/shots/politica/en/2-400.webp 400w, /assets/shots/politica/en/2-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1558" alt="Discover district maps: every congressional district on a map" loading="lazy" decoding="async"></li>
+    <li><img src="/assets/shots/politica/en/3-720.webp" srcset="/assets/shots/politica/en/3-400.webp 400w, /assets/shots/politica/en/3-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1558" alt="Meet your representatives: two senators and a House member" loading="lazy" decoding="async"></li>
+    <li><img src="/assets/shots/politica/en/4-720.webp" srcset="/assets/shots/politica/en/4-400.webp 400w, /assets/shots/politica/en/4-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1558" alt="Track their votes: a representative&rsquo;s voting history" loading="lazy" decoding="async"></li>
+    <li><img src="/assets/shots/politica/en/5-720.webp" srcset="/assets/shots/politica/en/5-400.webp 400w, /assets/shots/politica/en/5-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1558" alt="Follow the money: a campaign&rsquo;s top PAC and individual funders" loading="lazy" decoding="async"></li>
+    <li><img src="/assets/shots/politica/en/6-720.webp" srcset="/assets/shots/politica/en/6-400.webp 400w, /assets/shots/politica/en/6-720.webp 720w" sizes="(min-width: 1260px) 268px, (min-width: 830px) 21vw, 176px" width="720" height="1558" alt="With Politica! Download on the App Store" loading="lazy" decoding="async"></li>
+  </ul>
+  <button class="gal-btn gal-prev" type="button" aria-label="Earlier screenshots" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="gal-btn gal-next" type="button" aria-label="More screenshots"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 
-<section class="section t-politica" style="padding-top:0">
+<section class="section t-politica" style="padding-top:clamp(20px,3vw,36px)">
   <div class="wrap">
     <div class="prose">
-      <p class="lede">Congress publishes almost everything it does. 
-      The problem is that the record is scattered across half a dozen
-      government systems, none of which were built to be read on a phone.</p>
+      <p class="lede">Congress publishes almost everything it does. The problem is that the record
+      is scattered across half a dozen government systems, none of which were built to be read on
+      a phone.</p>
 
       <p>Politica pulls those sources into one app: who represents you, what they voted on,
       what they sponsored, who funds them, what they trade, and where the bill you care about
       currently sits on its way to becoming law.</p>
     </div>
 
-  <ul class="features reveal">
+  <ul class="features two reveal">
     <li>
       <h3>Know who represents you</h3>
       <p>Your House member, both senators, and your state&rsquo;s governor &mdash; found from precise location, approximate location, or a ZIP code you type in. Location is resolved on device and never transmitted beyond Apple's servers.</p>
@@ -144,6 +179,63 @@
   </div>
 </section>
 
+<section class="section-sm t-politica" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-box">
+      <img class="app-icon" src="/assets/politica-icon.png" alt="" width="84" height="84" loading="lazy">
+      <div>
+        <h2>Get Politica</h2>
+        <p>Free on the App Store, for iPhone and iPad.</p>
+      </div>
+      <a class="store-badge" href="https://apps.apple.com/app/politica-congress-tracker/id6786447664" rel="noopener"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="168" height="56" loading="lazy"></picture></a>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <h2>More from Owl Orchard</h2>
+    <div class="appgrid more-apps">
+      <a class="card t-cardgames" href="/card-games-for-imessage.html">
+        <div class="card-top">
+          <img class="icon" src="/assets/cardgames-icon.png" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Card Games</h3>
+            <p class="card-sub">iMessage app</p>
+          </div>
+        </div>
+      </a>
+      <a class="card t-hexchess" href="/hex-chess.html">
+        <div class="card-top">
+          <img class="icon" src="/assets/hexchess-icon.png" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Hex Chess</h3>
+            <p class="card-sub">iPhone, iPad &amp; Mac</p>
+          </div>
+        </div>
+      </a>
+      <a class="card t-prism" href="/prism.html">
+        <div class="card-top">
+          <img class="icon" src="/assets/prism-icon.png" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Prism</h3>
+            <p class="card-sub">Mac</p>
+          </div>
+        </div>
+      </a>
+      <a class="card t-poker" href="/pocketpoker.html">
+        <div class="card-top">
+          <img class="icon" src="/assets/poker-icon.png" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Pocket Poker</h3>
+            <p class="card-sub">iPhone &amp; iPad</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="site">
@@ -152,16 +244,16 @@
 
       <div>
         <span class="foot-brand"><svg viewBox="0 0 1600 850" aria-hidden="true" focusable="false"><g fill="currentColor"><rect width="425" height="100"/><rect x="1175" width="425" height="100"/><path d="M800 730 900 850 700 850Z"/></g><g fill="none" stroke="currentColor" stroke-width="100"><circle cx="425" cy="425" r="375"/><circle cx="1175" cy="425" r="375"/></g></svg><span>Owl Orchard</span></span>
-        <p>An independent software studio in Oregon, building native apps for Apple platforms.</p>
+        <p>An independent studio building native apps for iPhone, iPad and Mac.</p>
       </div>
 
       <div>
         <h4>Apps</h4>
         <ul>
-        <li><a href="/hex-chess.html">Hex Chess</a></li>
-        <li><a href="/politica.html">Politica</a></li>
-        <li><a href="/prism.html">Prism</a></li>
         <li><a href="/card-games-for-imessage.html">Card Games</a></li>
+        <li><a href="/hex-chess.html">Hex Chess</a></li>
+        <li><a href="/prism.html">Prism</a></li>
+        <li><a href="/politica.html">Politica</a></li>
         <li><a href="/pocketpoker.html">Pocket Poker</a></li>
         </ul>
       </div>
@@ -171,8 +263,8 @@
         <ul>
           <li><a href="/about.html">About</a></li>
           <li><a href="/support.html">Support</a></li>
+          <li><a href="https://apps.apple.com/developer/owl-orchard-llc/id1803902058" rel="noopener">App Store</a></li>
           <li><a href="https://github.com/SawyerChristensen" rel="noopener">GitHub</a></li>
-          <li><a href="mailto:support@owlorchard.com">Email</a></li>
         </ul>
       </div>
 
@@ -187,7 +279,7 @@
     </div>
 
     <div class="foot-legal">
-      <p>&copy; 2026 Owl Orchard LLC &mdash; Oregon, USA</p>
+      <p>&copy; 2026 Owl Orchard LLC</p>
       <p><a href="mailto:support@owlorchard.com">support@owlorchard.com</a></p>
     </div>
   </div>
@@ -210,20 +302,31 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 
-// The panorama only needs a "scroll sideways" hint when it actually overflows.
+// A gallery's two arrows: shown by the stylesheet only where the strip overflows and there is a
+// mouse; each steps most of a screenful, and goes away at its own end of the strip.
 (function () {
-  var panos = document.querySelectorAll(".pano");
-  if (!panos.length) return;
-  function sync() {
-    for (var i = 0; i < panos.length; i++) {
-      var p = panos[i], hint = p.nextElementSibling;
-      if (!hint || !hint.classList.contains("pano-hint")) continue;
-      hint.classList.toggle("is-scrollable", p.scrollWidth > p.clientWidth + 4);
+  var boxes = document.querySelectorAll(".gallery");
+  for (var i = 0; i < boxes.length; i++) arrows(boxes[i]);
+  function arrows(box) {
+    var strip = box.querySelector(".shots");
+    var prev = box.querySelector(".gal-prev"), next = box.querySelector(".gal-next");
+    if (!strip || !prev || !next) return;
+    function sync() {
+      var most = strip.scrollWidth - strip.clientWidth;
+      box.classList.toggle("can-scroll", most > 8);
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft > most - 8;
     }
+    function step(way) {
+      strip.scrollBy({ left: way * Math.max(240, strip.clientWidth * 0.7), behavior: "smooth" });
+    }
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    strip.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    sync();
   }
-  window.addEventListener("load", sync);
-  window.addEventListener("resize", sync);
-  sync();
 })();
 </script>
 
