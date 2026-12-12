@@ -575,8 +575,8 @@ def build_home():
   <div class="wrap">
     <span class="eyebrow">Independent app studio</span>
     <h1>Homegrown apps and games for iPhone, iPad and Mac.</h1>
-    <p class="lede">Owl Orchard makes native software for Apple platforms: card games played in
-    Messages, hexagonal chess, a music visualizer for the Mac, a Congress tracker, and poker.</p>
+    <p class="lede">Owl Orchard makes native software for Apple platforms: card games, hexagonal
+    chess, a music visualizer for macOS, a congressional tracker, and poker.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#apps">Explore the apps</a>
       <a class="btn btn-ghost" href="{DEVELOPER}" rel="noopener">On the App Store</a>
