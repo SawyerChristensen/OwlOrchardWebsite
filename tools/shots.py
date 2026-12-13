@@ -72,9 +72,8 @@ ICONS = {
     "hexchess": HOME / "HexChessCollection/HexChessLGAppIcon.png",
     "prism": HOME / "PrismCollection/PrismLGAppIcon.png",
     "politica": HOME / "PolityCollection/App Icon/PolityLGAppIcon.png",
-    # Pocket Poker's newest icon, the one the GitHub profile README shows (its assets/pocket-poker-icon.png
-    # is this picture at 512 px): the chip larger and flat, on black.
-    "poker": HOME / "PocketPokerCollection/newiOS26PPLook.png",
+    # Pocket Poker's newest Liquid Glass render (December 2026): the red chip on dark gray.
+    "poker": HOME / "PocketPokerCollection/PocketPokerLGAppIcon.png",
 }
 ICON_SHAPE = ICONS["hexchess"]     # whose corners Card Games' artwork is cut to
 ICON_SIZE = 384
