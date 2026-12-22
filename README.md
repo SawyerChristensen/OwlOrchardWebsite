@@ -212,7 +212,7 @@ somewhere else if you rely on `cd`.
 | App | Support URL | Marketing URL | Privacy Policy URL |
 |---|---|---|---|
 | Hex Chess | `/support.html#hex-chess` | `/hex-chess.html` | `/privacy-hex-chess.html` |
-| Politica | `/support.html#politica` | `/politica.html` | `/privacy-politica.html` |
+| Politica (set from 1.1) | `/support#politica` | `/politica` | `/privacy-politica` |
 | Prism | `/support.html#prism` | `/prism.html` | `/privacy-prism.html` |
 | Card Games | `/support.html#card-games` | `/card-games-for-imessage.html` | `/privacy-card-games.html` |
 | Pocket Poker | `/pocketpoker/support.html` | `/pocketpoker.html` | `/pocketpoker/privacy.html` |

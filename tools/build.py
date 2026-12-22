@@ -131,6 +131,7 @@ APPS = [
         blurb="Follow the U.S. Congress: who represents you, how they vote, the bills they sponsor, "
               "and the money behind their campaigns.",
         privacy="/privacy-politica.html",
+        updated="December 22, 2026",
         meta_desc="Politica tracks the U.S. Congress on your iPhone: your representatives, live bill "
                   "progress, roll-call votes, campaign finance, and an interactive district map. Free.",
         category="MobileApplication", os="iOS 18.0 or later",
@@ -1107,8 +1108,8 @@ def build_politica():
 {features([
   ("Know who represents you",
    "Your House member, both senators, and your state&rsquo;s governor &mdash; found from precise "
-   "location, approximate location, or a ZIP code you type in. Location is resolved on "
-   "device and never transmitted beyond Apple's servers."),
+   "location, approximate location, or a ZIP code you type in. Your location is used only to "
+   "find your state and district."),
   ("A feed that ranks by progress",
    "Recent bills weighted by how far each one got &mdash; introduced, in committee, passed a "
    "chamber, on the president&rsquo;s desk, enacted &mdash; and by recency, including the notable "
@@ -1162,9 +1163,9 @@ def build_politica():
 ])}
 
       <h2>Privacy</h2>
-      <p>Politica collects nothing. Your location is turned into a district entirely on your
-      own device and is never sent anywhere &mdash; and typing a ZIP code works without granting
-      location access at all. Read the <a href="{a['privacy']}">full privacy policy</a>.</p>
+      <p>Politica has no account and no analytics, and nothing about you is sent to Owl Orchard.
+      Your location is used only to look up your state and district, and typing a ZIP code works
+      without granting location access at all. Read the <a href="{a['privacy']}">full privacy policy</a>.</p>
     </div>
   </div>
 </section>
@@ -1622,8 +1623,9 @@ def build_support():
 
       <h3>Do I have to share my location?</h3>
       <p>No. Type any ZIP code &mdash; it does not have to be your own &mdash; and Politica loads that
-      district&rsquo;s representatives. If you do grant location access, the lookup happens entirely
-      on your device and the location is never transmitted.</p>
+      district&rsquo;s representatives. If you do grant location access, your location
+      is used only to look up your state and district, and never sent to Owl Orchard. The
+      <a href="/privacy-politica.html">privacy policy</a> says exactly where it goes.</p>
 
       <h3>Why is some data missing for a representative?</h3>
       <p>Politica reads from public government sources, and those sources have gaps and
@@ -2206,39 +2208,56 @@ def build_privacy_politica():
       any point.</p>
 
       <h2>Your location</h2>
-      <p>Politica can use your location to work out which congressional district you are in.
-      That resolution happens entirely on your own device. Your coordinates are not transmitted,
-      stored off-device, logged, or shared with anyone.</p>
-      <p>Granting location access is optional. Typing a ZIP code &mdash; any ZIP code, not necessarily
-      your own &mdash; gives you the same result without the app ever requesting location permission.</p>
+      <p>Politica uses your location for one purpose: to work out which state and congressional
+      district you are in, so it can show your representatives. It is never sent to Owl Orchard.
+      The lookup works like this:</p>
+      <ul>
+        <li><strong>Apple</strong> receives the coordinates, to say which state they are in. If you
+        type a ZIP code instead, Apple receives the ZIP code and returns its approximate
+        coordinates, which are then used the same way.</li>
+        <li><strong>Your device</strong> compares the coordinates with the district maps built into
+        the app. For most places, that settles it.</li>
+        <li><strong>The U.S. Census Bureau</strong> receives the coordinates only when the built-in
+        maps can&rsquo;t say for certain, for example close to a district border. Versions before
+        1.1 ask the Census Bureau every time.</li>
+      </ul>
+      <p>No name, account, or device identifier is sent with any of these lookups. The last
+      coordinates used are saved on your device, so your representatives can be refreshed without
+      asking for your location again.</p>
+      <p>Granting location access is optional. Any ZIP code works, not necessarily your own, and
+      the app never needs location permission for it. The map is Apple Maps, and shows where you
+      are only if you have granted location access.</p>
 
       <h2>Public data the app requests</h2>
       <p>To show you bills, votes, representatives, funders, and district demographics, the app
       requests public records directly from government and open-data services: Congress.gov,
       senate.gov, LegiScan, OpenFEC, the House Clerk&rsquo;s disclosure index, the Senate&rsquo;s electronic
-      financial disclosure portal, and the U.S. Census Bureau.</p>
+      financial disclosure portal, and the U.S. Census Bureau. Some details come from other public
+      sources, including Yahoo Finance for stock prices, the Urban Institute for universities, and
+      the open-source congress-legislators project for committees and contact links.</p>
       <p>These requests carry only what is needed to fetch the record &mdash; for example a bill
-      number or a district identifier. No account, device identifier, advertising identifier, or
-      personal information is attached to them, and no request tells any of these services who
-      you are. Each service operates under its own privacy practices, which govern the ordinary
-      server logs any web service keeps.</p>
+      number, a stock symbol, or a district identifier. No account, device identifier, advertising identifier, or
+      name is attached to them. As with any internet connection, the service being contacted can
+      see your IP address, and its own privacy practices apply.</p>
 
       <h2>Information stored on your device</h2>
       <p>Bills, bill details and roll calls, your representative delegation, and map boundaries
-      and demographics are cached locally so the app still works offline. Your bookmarked bills
-      and any ZIP code you entered are also stored on device. All of it stays there, and deleting
-      the app removes it.</p>
+      and demographics are cached locally so the app still works offline. Your bookmarked bills, the
+      positions you mark on bills, the topics you follow, your settings, and the last location
+      looked up are also stored on device. None of it is sent to Owl Orchard, and deleting the app
+      removes it.</p>
 
       <h2>Notifications</h2>
-      <p>When a bookmarked bill changes status, the notification you receive is scheduled by your
-      own device. There is no push server, and no notification is sent from outside your phone.</p>
+      <p>Every notification, such as one for a bookmarked bill that changes status, is created by
+      your own device. There is no push server, and no notification is sent from outside your phone.</p>
 
       <h2>Children</h2>
       <p>Politica is a reference app about public legislative records and collects no information
       from anyone, children included.</p>"""
     privacy_page(a,
-        "Politica collects nothing. Your location is turned into a district on your own device "
-        "and never leaves it &mdash; and a ZIP code works without location access at all.", inner)
+        "Politica has no account and no analytics, and sends nothing about you to Owl Orchard. Your "
+        "location is used only to look up your state and district, and a ZIP code works without "
+        "location access at all.", inner, updated=a["updated"])
 
 
 def build_privacy_prism():
@@ -2311,8 +2330,8 @@ def build_privacy_index():
                          "name, photo, flag, rating, and games on our server."),
         (BY["prism"],    "Nothing collected, nothing recorded. The current track is looked up "
                          "for preset matching and album art."),
-        (BY["politica"], "Nothing collected. Location is resolved on device and never "
-                         "transmitted."),
+        (BY["politica"], "Nothing collected. Location is used only to look up your state "
+                         "and district."),
         (BY["poker"],    "Online play keeps your chips on our server under your Game Center "
                          "sign-in. Optional ads from Google AdMob, personalized only if you allow it."),
     ])
@@ -2381,7 +2400,7 @@ def build_404():
 
 # ================================================================== extras
 
-LASTMOD = "2026-12-12"      # the sitemap's date: the day the pages last changed
+LASTMOD = "2026-12-22"      # the sitemap's date: the day the pages last changed
 
 # Standalone favicon: the bare mark, no tile. Transparent background, so the
 # colour has to follow the tab bar — brand green on light, cream on dark, via a
