@@ -232,5 +232,8 @@ All relative to `https://owlorchard.com`.
   what actually leaves the device. If any app's behaviour changes, its policy must change too.
 - **Hex Chess's page describes 2.0**, which was waiting for App Review on 12 December 2026 while
   the store still served 1.4.0. Its slides are 2.0's listing. Nothing to do once 2.0 is out.
+- **Politica's page describes 1.1**, which was not yet on the App Store on 22 December 2026, while the
+  store still served 1.0. Its slides are still 1.0's listing: re-run `tools/shots.py politica` when
+  1.1's are ready.
 - **Politica has no German slides**, and Prism only its title slide: the others have no words on
   them or were never localized. Those pages stay English for a German browser.

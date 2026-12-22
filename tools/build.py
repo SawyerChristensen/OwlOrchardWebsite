@@ -128,12 +128,12 @@ APPS = [
         icon="/assets/politica-icon.png",
         sub="iPhone &amp; iPad", platforms="iPhone &middot; iPad", badge="ios",
         store=STORE + "politica-congress-tracker/id6786447664",
-        blurb="Follow the U.S. Congress: who represents you, how they vote, the bills they sponsor, "
-              "and the money behind their campaigns.",
+        blurb="Follow the U.S. Congress: who represents you, how often they vote your way, what is "
+              "coming to the floor, and the money behind their campaigns.",
         privacy="/privacy-politica.html",
         updated="December 22, 2026",
-        meta_desc="Politica tracks the U.S. Congress on your iPhone: your representatives, live bill "
-                  "progress, roll-call votes, campaign finance, and an interactive district map. Free.",
+        meta_desc="Politica tracks the U.S. Congress on your iPhone: see how often your representatives "
+                  "vote your way, what is coming to the floor, and who funds them. Free.",
         category="MobileApplication", os="iOS 18.0 or later",
         shots=dict(size=(720, 1558), pick=(1, 2, 3), alts=[
             "See bills in Congress: the feed of recent bills",
@@ -1101,41 +1101,53 @@ def build_politica():
       is scattered across half a dozen government systems, none of which were built to be read on
       a phone.</p>
 
-      <p>Politica pulls those sources into one app: who represents you, what they voted on,
-      what they sponsored, who funds them, what they trade, and where the bill you care about
-      currently sits on its way to becoming law.</p>
+      <p>Politica pulls those sources into one app: who represents you, whether they vote the way
+      you would, what is headed to a vote next, who funds them, and where the bill you care about
+      sits on its way to becoming law.</p>
     </div>
 {features([
+  ("Do your reps vote your way?",
+   "Mark any bill Support or Oppose. Politica compares your positions with how each of your "
+   "representatives voted on final passage and gives each one a score. See all of them on Your "
+   "Scorecard, and share it. Your positions stay on your device unless you do."),
+  ("Before the vote, not after",
+   "See what is scheduled on the House floor this week, straight from the House Clerk, and get an "
+   "alert when a bill you follow is on the list. Politica also shows when Congress is in recess, "
+   "and when it is back."),
+  ("Contact your reps",
+   "Every bill comes with your representatives&rsquo; office numbers and a short script to read, "
+   "written to match the position you marked."),
+  ("Bills you can actually read",
+   "Each bill has its official summary, a timeline, its sponsors and cosponsors by party, and links "
+   "to the full text and the CBO cost estimate. On supported devices, Explain in Plain English "
+   "restates the summary simply, generated on your device."),
+  ("Follow your topics",
+   "Pick from 32 policy areas, filter the feed to them, and get an alert when one of their bills "
+   "passes a chamber or becomes law. Or search every recent bill, and save the ones to watch."),
   ("Know who represents you",
    "Your House member, both senators, and your state&rsquo;s governor &mdash; found from precise "
    "location, approximate location, or a ZIP code you type in. Your location is used only to "
    "find your state and district."),
-  ("A feed that ranks by progress",
-   "Recent bills weighted by how far each one got &mdash; introduced, in committee, passed a "
-   "chamber, on the president&rsquo;s desk, enacted &mdash; and by recency, including the notable "
-   "ones that failed. Searchable by title, subject, progress, and topic."),
   ("Roll calls, your reps first",
-   "Full House and Senate vote tallies on every bill, with your own representatives&rsquo; votes "
-   "surfaced at the top. Bookmark a bill and get a notification when its status changes."),
+   "Full House and Senate tallies, with your own representatives&rsquo; votes at the top. Get an "
+   "alert when one of them votes, and a weekly recap of what Congress did."),
+  ("Find and compare members",
+   "Search every member of Congress by name, state, or party. Put two of yours side by side to see "
+   "how often they vote together, and where they split."),
   ("Follow the money",
-   "Per-representative profiles covering committees, sponsored and cosponsored bills, "
-   "contact details, complete voting history, and the top PACs and individual donors behind "
-   "their campaigns."),
-  ("Trading disclosures",
-   "A trading-activity indicator assembled from House Periodic Transaction Reports and the "
-   "Senate&rsquo;s electronic filing portal &mdash; the stock trades members are required to "
-   "disclose, parsed and surfaced."),
-  ("Governors too",
-   "Your state&rsquo;s governor gets a profile of their own, including a &ldquo;Laws Passed&rdquo; section "
-   "pulled live from LegiScan for everything enacted this legislative session."),
+   "The top PACs and individual donors behind each campaign, and the stock trades members are "
+   "required to disclose, from the House and Senate&rsquo;s own filings."),
   ("An interactive district map",
-   "Every U.S. congressional district drawn as a coloured outline. It opens on yours; tap "
-   "any other to see who represents it alongside population, primary industries, average "
-   "income, and local universities. Zoom out and districts fade into states."),
-  ("A widget, and offline",
-   "A Home Screen widget surfacing the top bill in Congress, deep-linking into its detail "
-   "screen. Bills, roll calls, your full delegation, and map boundaries are cached on "
-   "device so they still read with no signal."),
+   "Every U.S. congressional district, opening on yours. Tap any other to see who represents it, "
+   "with its population, main industries, average income, and universities. Zoom out to see each "
+   "state&rsquo;s governor, and the laws passed there this session."),
+  ("Ready for the new Congress",
+   "When it is sworn in on January 3, Politica switches to the new members and district lines on "
+   "its own. Each new governor appears on their swearing-in day."),
+  ("Widgets, and offline",
+   "The top bill in Congress and a countdown to the next federal election, on your Home Screen and "
+   "Lock Screen. What you have already opened is kept on your device, so it still reads with no "
+   "signal."),
 ])}
 
     <div class="prose">
@@ -1147,6 +1159,7 @@ def build_politica():
         <li><strong>senate.gov roll-call XML</strong> &mdash; Senate votes, which Congress.gov does not carry</li>
         <li><strong>LegiScan</strong> &mdash; state legislative sessions behind the governors&rsquo; &ldquo;Laws Passed&rdquo;</li>
         <li><strong>OpenFEC</strong> &mdash; campaign finance and top funders</li>
+        <li><strong>The House Clerk</strong> &mdash; what is scheduled on the House floor each week</li>
         <li><strong>House Clerk disclosures and the Senate eFD portal</strong> &mdash; trading activity</li>
         <li><strong>U.S. Census Bureau</strong> &mdash; district demographics, geocoding, and the cartographic
         boundary files the map is drawn from</li>
@@ -1157,7 +1170,8 @@ def build_politica():
   ("Platforms", "iPhone and iPad, iOS 18.0 or later"),
   ("Price", "Free"),
   ("Category", "Reference &middot; News"),
-  ("Languages", "English and Spanish"),
+  ("Languages", "English, Spanish, German, French, Canadian French, Brazilian Portuguese, Dutch, "
+                "Swedish, and Norwegian"),
   ("Accounts", "None &mdash; there is nothing to sign in to"),
   ("Source", f'<a href="{GH}/EagleEye" rel="noopener">github.com/SawyerChristensen/EagleEye</a>'),
 ])}
