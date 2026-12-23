@@ -31,9 +31,9 @@ public/
   robots.txt, sitemap.xml, app-ads.txt   app-ads.txt: Google AdMob, for Poker's ads
   _redirects                            Old addresses (/about → the home page, Poker's → /pocketpoker, its privacy
                                         → /pocketpoker/privacy),
-                                        /hexchess and /cardgamesforimessage → those apps' pages (their App Store
-                                        Marketing URLs), and /hexchess/join/* → the invite page, the address kept
-                                        (a 200 rewrite)
+                                        /hexchess and /cardgamesforimessage → those apps' pages (/hexchess is Hex
+                                        Chess 2.0's App Store Marketing URL), and /hexchess/join/* → the invite
+                                        page, the address kept (a 200 rewrite)
   _headers                              The association file's Content-Type (application/json)
   .well-known/apple-app-site-association  Which app opens which links here: Hex Chess, /hexchess/join/*
                                         and /hexchess/game

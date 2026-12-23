@@ -1726,7 +1726,7 @@ def build_support():
 
 # ================================================================== privacy
 
-UPDATED = "August 31, 2026"
+UPDATED = "December 23, 2026"
 
 RIGHTS = f"""
       <h2>Your rights</h2>
@@ -1807,23 +1807,33 @@ def imessage_privacy(app):
       <ul>
         <li><strong>Game state and preferences</strong> &mdash; the games in progress in your
         conversations, and settings such as your selected card back.</li>
+        <li><strong>Your wins</strong> &mdash; how many times you have won each game, and which
+        finished games have been counted.</li>
         <li><strong>Card back ownership</strong> &mdash; a list of product identifiers for the card
         backs you have purchased, for example <code>Theme.Koi</code>. This lives in a shared app
         group container so that {app['name']} and {other} both recognize a purchase made in
         either one.</li>
       </ul>
-      <p>This data stays on your device. It is not transmitted anywhere and cannot be read by
-      Owl Orchard.</p>
+      <p>This data stays on your device, apart from the copy in your own iCloud account described
+      below. Owl Orchard cannot read either one.</p>
 
       <h2>iCloud</h2>
-      <p>So that a card back bought on one device is available on your others, the same list of
-      purchased card back identifiers is written to Apple&rsquo;s iCloud key-value storage. It contains
-      product identifiers only &mdash; no personal information, no game content, no message content.</p>
+      <p>So that your card backs and your wins follow you to your other devices, the app writes a
+      small amount of data to Apple&rsquo;s iCloud key-value storage:</p>
+      <ul>
+        <li><strong>Card backs</strong> &mdash; the same list of purchased card back identifiers.</li>
+        <li><strong>Wins</strong>, from version 3.9.0 &mdash; how many times you have won each game on
+        each of your devices. So that no win is counted twice, this includes a random ID the app makes
+        up for each device and a short code for each finished game it has counted.</li>
+      </ul>
+      <p>None of it includes your name, who you played with, the cards or moves in a game, or
+      anything from your messages.</p>
       <p>That data lives in your own iCloud account, governed by
       <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple&rsquo;s privacy policy</a>.
       Owl Orchard LLC has no access to it. You can turn it off by disabling iCloud Drive for the
-      app in your device settings; card backs then stay available on the device where you bought
-      them, and Restore Purchases brings them back elsewhere.</p>
+      app in your device settings; new wins are then counted only on the device where you won them.
+      Card backs stay available on the device where you bought them, and Restore Purchases brings
+      them back elsewhere.</p>
 
       <h2>Your conversations</h2>
       <p>{app['name']} is an iMessage app. Game moves travel as messages inside your own Messages
@@ -1843,7 +1853,9 @@ def imessage_privacy(app):
       <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p>
 {children}
       <h2>Removing your data</h2>
-      <p>To remove everything the app has stored on your device, delete the app.</p>"""
+      <p>To remove everything the app has stored on your device, delete the app. The copy in your
+      iCloud account stays there, so your wins and card backs come back if you install the app
+      again.</p>"""
     privacy_page(app,
         "This app collects nothing. It contains no analytics, no advertising, and no "
         "networking code of any kind.", inner)
@@ -2453,8 +2465,9 @@ APP_ADS = """google.com, pub-8402492093831742, DIRECT, f08c47fec0942fa0
 # moved to /pocketpoker, /pocketpoker/support and /pocketpoker/privacy, the addresses on its App Store
 # listing. Then Hex Chess: /hexchess, the address its invites are under, is its page; and every invite,
 # whatever its code, is served the one invite page (a 200 rewrite: the address stays the invite's).
-# /hexchess and /cardgamesforimessage, each its page's address without the dashes, are the Marketing URLs
-# on the two apps' App Store listings: take neither away.
+# /hexchess and /cardgamesforimessage are each their page's address without the dashes. /hexchess is the
+# Marketing URL on Hex Chess 2.0's App Store listing: don't take it away. New versions of both apps use
+# the pages' own addresses, /hex-chess and /card-games-for-imessage.
 REDIRECTS = f"""/about.html / 301
 /about / 301
 /poker-for-imessage.html /pocketpoker 301
